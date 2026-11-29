@@ -37,7 +37,7 @@ Le `docker-compose.yml` du dépôt ajoute déjà `cap_add: NET_ADMIN` et `device
 
 Un VPN actif est un **processus qui tourne en permanence** (10 à 30 Mo de mémoire, un peu de CPU) : on ne peut donc pas en faire tourner des milliers en même temps. Le panel fait **tourner** un nombre limité de tunnels et les **remplace régulièrement**, de sorte que **tous les VPN vivants du pool servent à tour de rôle**, même s'il y en a 5 000 :
 
-- **Tunnels simultanés maximum** (défaut **100**, maximum **5000** ; les tunnels **OpenVPN** restent limités à **100** — tables de routage — WireGuard, V2Ray et SSH n'ont pas cette limite) ;
+- **Tunnels simultanés maximum** (défaut **100**, maximum **5000** ; les tunnels **OpenVPN** sont limités à **2000** — compter 10 à 20 Mo de RAM chacun — WireGuard, V2Ray et SSH n'ont pas cette limite) ;
 - **Rotation toutes les N minutes** (défaut **10**, `0` = pas de rotation) : une partie des tunnels actifs (**34 %** par défaut) est remplacée par ceux qui n'ont pas servi depuis le plus longtemps — les derniers connus vivants d'abord, puis ceux jamais essayés ;
 - **Découverte** : en plus des tunnels actifs, quelques démarrages sont tentés en parallèle pour trouver les VPN vivants parmi les milliers importés (un essai réussi au-delà du plafond est marqué « vivant » puis arrêté, il servira à son tour par la rotation) ; les morts sont retentés avec un délai croissant et en dernier ;
 - **Un client** voit ses connexions réparties sur les tunnels actifs à l'instant T ; dans le temps, il est servi par **tous** les VPN vivants. Les connexions en cours dans un tunnel remplacé sont coupées : évitez un pourcentage très élevé avec une rotation courte.

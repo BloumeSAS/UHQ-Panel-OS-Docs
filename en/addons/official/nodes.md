@@ -90,8 +90,11 @@ An **IPv6-only** node has no IPv4 lines and no IPv4 fallback. A node whose IPv6 
 The agent reapplies the network configuration on every start; Docker restarts the agent when the server boots. No systemd unit is installed on the host.
 :::
 
-- **One pool line per IP** (number of listed IPv6 configurable, up to 5000).
-- **Rotating lines** (option): one line that changes IPv4, one that changes IPv6 on every connection.
+- **One pool line per IP** (number of listed IPv6 configurable, up to 50,000).
+- **Rotation** ("Rotating lines" option): **every connection leaves through another IP**, per-IP lines included — a used IP makes way for the next one (in "assigned addresses" mode it is even replaced on the server by a fresh address of the prefix). Also adds an IPv4 and an IPv6 rotating line. Off, each line keeps its fixed IP.
+- **IPv4 lines** (per-node option): off, the node IPv4 address(es) are not added to the pool (IPv6 egress only).
+- **Shared category**: set its name in Settings → Extensions → Nodes, then the "Shared category" button on each node: several nodes (and countries) in one category. Each node can also keep its own category.
+- **Update**: the card shows "Updating…" until the new agent has started AND prepared the network (don't trust the intermediate restarts).
 - **IPv4 fallback** (option): an IPv6 line targeting a site without IPv6 exits through the node IPv4.
 
 ::: warning IPv6 and websites
@@ -137,8 +140,9 @@ An offline node (no news for 30 s by default) has its IPs taken out of service i
 | Address used by nodes | detected | panel address (or the separately deployed add-on), detected automatically |
 | Override the panel / add-on URL | — | optional, if the detected address is not reachable from the servers |
 | Proxy port | 28900 | for new nodes |
-| Listed IPv6 addresses | 256 | for new nodes (0 to 5000) |
-| Rotating lines | yes | |
+| Listed IPv6 addresses | 256 | for new nodes (0 to 50,000) |
+| Shared category | — | name of the category shared by several nodes (empty = off) |
+| Rotating lines | yes | every connection leaves through another IP |
 | Proxy reserved to the panel | yes | the node only accepts the panel public IPs (detected) + the extra list |
 | Automatic updates | no | |
 | Offline after | 30 s | |

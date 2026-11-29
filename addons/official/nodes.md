@@ -90,8 +90,11 @@ Une node **IPv6 seule** n'a pas de lignes IPv4 et pas de repli IPv4. Une node do
 La configuration réseau est réappliquée par l'agent à chaque démarrage ; Docker relance l'agent au démarrage du serveur. Aucune unité systemd n'est installée sur l'hôte.
 :::
 
-- **Une ligne du pool par IP** (nombre d'IPv6 listées réglable, jusqu'à 5000).
-- **Lignes rotatives** (option) : une ligne qui change d'IPv4, une qui change d'IPv6 à chaque connexion.
+- **Une ligne du pool par IP** (nombre d'IPv6 listées réglable, jusqu'à 50 000).
+- **Rotation** (option « Lignes rotatives ») : **chaque connexion sort par une autre IP**, lignes par IP comprises — une IP utilisée laisse la place à la suivante (en mode « adresses posées », elle est même remplacée sur le serveur par une adresse neuve du préfixe). Ajoute aussi une ligne rotative IPv4 et une IPv6. Désactivée, chaque ligne garde son IP fixe.
+- **Lignes IPv4** (option par node) : désactivée, la ou les IPv4 de la node ne sont pas ajoutées au pool (sortie IPv6 seulement).
+- **Catégorie commune** : réglez son nom dans Paramètres → Extensions → Nodes, puis bouton « Catégorie commune » sur chaque node : plusieurs nodes (et pays) dans une seule catégorie. Chaque node peut aussi garder sa propre catégorie.
+- **Mise à jour** : la carte affiche « Mise à jour en cours… » jusqu'à ce que le nouvel agent ait démarré ET préparé le réseau (ne vous fiez pas aux redémarrages intermédiaires).
 - **Repli IPv4** (option) : une ligne IPv6 qui vise un site sans IPv6 sort par l'IPv4 de la node.
 
 ::: warning IPv6 et sites
@@ -137,8 +140,9 @@ Une node hors ligne (plus de nouvelles depuis 30 s par défaut) voit ses IP mise
 | Adresse utilisée par les nodes | détectée | adresse du panel (ou de l'addon déployé séparément), détectée automatiquement |
 | Remplacer l'URL du panel / de l'addon | — | facultatif, si l'adresse détectée n'est pas joignable depuis les serveurs |
 | Port du proxy | 28900 | pour les nouvelles nodes |
-| Adresses IPv6 listées | 256 | pour les nouvelles nodes (0 à 5000) |
-| Lignes rotatives | oui | |
+| Adresses IPv6 listées | 256 | pour les nouvelles nodes (0 à 50 000) |
+| Catégorie commune | — | nom de la catégorie partagée par plusieurs nodes (vide = désactivé) |
+| Lignes rotatives | oui | chaque connexion sort par une autre IP |
 | Proxy réservé au panel | oui | la node n'accepte que les IP publiques du panel (détectées) + la liste en plus |
 | Mise à jour automatique | non | |
 | Hors ligne après | 30 s | |
