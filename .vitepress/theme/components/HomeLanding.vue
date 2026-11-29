@@ -8,7 +8,7 @@ const en = computed(() => lang.value.startsWith('en'));
 const L = (p: string) => withBase(en.value ? `/en${p}` : p);
 
 // Nombre d'addons officiels gratuits : à tenir à jour avec addons/addons.json du panel.
-const ADDON_COUNT = 10;
+const ADDON_COUNT = 11;
 
 const T = {
   fr: {
@@ -40,7 +40,7 @@ const T = {
     feats: [
       ['🌐', 'Moteur proxy TCP', 'Proxy HTTP/CONNECT sur le port 990, rotation, sticky sessions, catégories (pools), ports dédiés, VPN.'],
       ['📊', 'Trafic facturé au réel', 'Comptage côté amont, quotas en Go décimaux, multiplicateur par catégorie, limites de débit.'],
-      ['🧩', `${ADDON_COUNT} addons officiels gratuits`, 'Wallet, Orders, Codes promo, Analytics, Reseller, Vitrine, Tickets, Parrainage, Statut et Sécurité (BloumeID).'],
+      ['🧩', `${ADDON_COUNT} addons officiels gratuits`, 'Wallet, Orders, Codes promo, Analytics, Reseller, Vitrine, Tickets, Parrainage, Statut, Sécurité (BloumeID) et Nodes (vos serveurs IPv4 / IPv6).'],
       ['🔒', 'Sécurité intégrée', '2FA, sessions actives, clés API à portée, journal d’audit, IP bannies et liste blanche, empreinte d’appareil.'],
       ['📬', 'E-mails & alertes', 'Modèles personnalisables, aperçu, Discord / Slack, alertes de santé et de quota, page de statut.'],
       ['💾', 'Sauvegardes & restauration', 'Planifiées en local ou S3, restauration depuis /setup, mise à jour automatique du panel.'],
@@ -85,7 +85,7 @@ const T = {
     feats: [
       ['🌐', 'TCP proxy engine', 'HTTP/CONNECT proxy on port 990, rotation, sticky sessions, categories (pools), dedicated ports, VPN.'],
       ['📊', 'Traffic billed for real', 'Upstream-side metering, quotas in decimal GB, per-category multiplier, rate limits.'],
-      ['🧩', `${ADDON_COUNT} free official add-ons`, 'Wallet, Orders, Promo Codes, Analytics, Reseller, Vitrine, Tickets, Referral, Status and Security (BloumeID).'],
+      ['🧩', `${ADDON_COUNT} free official add-ons`, 'Wallet, Orders, Promo Codes, Analytics, Reseller, Vitrine, Tickets, Referral, Status, Security (BloumeID) and Nodes (your IPv4 / IPv6 servers).'],
       ['🔒', 'Built-in security', '2FA, active sessions, scoped API keys, audit log, IP bans and allow-list, device fingerprinting.'],
       ['📬', 'E-mails & alerts', 'Customisable templates, preview, Discord / Slack, health and quota alerts, status page.'],
       ['💾', 'Backups & restore', 'Scheduled locally or on S3, restore from /setup, automatic panel updates.'],

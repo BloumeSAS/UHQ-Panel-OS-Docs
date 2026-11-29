@@ -182,7 +182,7 @@ const stepsFor = (p: Path): Step[] => {
     blocks: [
       { t: 'list', items: [
         x('**SMTP & e-mails** : renseignez votre serveur SMTP ; chaque e-mail (bienvenue, mot de passe, commandes…) s’active, se prévisualise et se personnalise.', '**SMTP & e-mails**: enter your SMTP server; every e-mail (welcome, password, orders…) can be enabled, previewed and customised.'),
-        x('**Extensions** : activez en un clic les 10 addons officiels gratuits — Wallet, Orders, Codes promo, Analytics, Reseller, Vitrine, Tickets, Parrainage, Statut et Sécurité (BloumeID).', '**Extensions**: enable the 10 free official add-ons in one click — Wallet, Orders, Promo Codes, Analytics, Reseller, Vitrine, Tickets, Referral, Status and Security (BloumeID).'),
+        x('**Extensions** : activez en un clic les 11 addons officiels gratuits — Wallet, Orders, Codes promo, Analytics, Reseller, Vitrine, Tickets, Parrainage, Statut, Sécurité (BloumeID) et Nodes.', '**Extensions**: enable the 11 free official add-ons in one click — Wallet, Orders, Promo Codes, Analytics, Reseller, Vitrine, Tickets, Referral, Status, Security (BloumeID) and Nodes.'),
         x('**Page /status** : publiez l’état de votre service (addons et ports compris).', '**/status page**: publish the state of your service (add-ons and ports included).'),
       ] },
       { t: 'links', items: [{ text: 'E-mails', href: link('/guide/emails') }, { text: x('Addons officiels', 'Official add-ons'), href: link('/addons/overview') }] },

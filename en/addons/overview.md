@@ -72,7 +72,7 @@ Caches the manifest (DB)
 
 ## Official add-ons
 
-These **10 add-ons** are **free**, open source (MIT), published by Bloume SAS and shown directly in the panel's **Extensions** tab (`Admin → Extensions`).
+These **11 add-ons** are **free**, open source (MIT), published by Bloume SAS and shown directly in the panel's **Extensions** tab (`Admin → Extensions`).
 
 | Add-on | Description | Depends on | License |
 |---|---|---|---|
@@ -86,6 +86,7 @@ These **10 add-ons** are **free**, open source (MIT), published by Bloume SAS an
 | [Referral](/en/addons/official/referral) | Referral link and code, commission credited to the Wallet, welcome bonus, holding period | Wallet, Orders | <span class="badge-free">✓ Free</span> |
 | [Status & incidents](/en/addons/official/status) | Public status page, 90-day uptime, automatic outage and redeploy detection, alerts | — | <span class="badge-free">✓ Free</span> |
 | [Security (BloumeID)](/en/addons/official/security) | Device fingerprinting (BloumeID, ThumbmarkJS, FingerprintJS, Fingerprint.com) on sign-in, sign-up and password reset: bots, spoofed browsers, multi-accounts | — | <span class="badge-free">✓ Free</span> |
+| [Nodes](/en/addons/official/nodes) | Your IPv4 / IPv6 servers turned into proxies: one-command install (Docker), every IP of an IPv6 /64, monitoring and remote actions, dedicated category | — | <span class="badge-free">✓ Free</span> |
 
 ### Deployment
 

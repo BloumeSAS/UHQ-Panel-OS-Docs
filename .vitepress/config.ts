@@ -21,7 +21,7 @@ type Labels = {
   traffic: string; updates: string; autoupdate: string; pools: string; vpn: string; addonSystem: string; overview: string; quickstart: string;
   manifest: string; fullRef: string; pages: string; widgets: string; slots: string; translations: string; integrations: string; auth: string;
   backup: string; addonUpdates: string; deploy: string; env: string; official: string; free: string; promocodes: string; referral: string;
-  status: string; security: string; apiRef: string; zones: string; icons: string;
+  status: string; security: string; nodes: string; apiRef: string; zones: string; icons: string;
 };
 
 function nav(p: string, l: Labels): DefaultTheme.NavItem[] {
@@ -125,6 +125,7 @@ function sidebar(p: string, l: Labels): DefaultTheme.Sidebar {
           { text: f(l.referral), link: `${p}/addons/official/referral` },
           { text: f(l.status), link: `${p}/addons/official/status` },
           { text: f(l.security), link: `${p}/addons/official/security` },
+          { text: f(l.nodes), link: `${p}/addons/official/nodes` },
         ],
       },
     ],
@@ -149,7 +150,7 @@ const FR: Labels = {
   pools: 'Proxy Pools (catégories)', vpn: 'VPN dans les catégories', addonSystem: 'Système d\'addons', overview: 'Vue d\'ensemble', quickstart: 'Démarrage rapide',
   manifest: 'Manifest', fullRef: 'Référence complète', pages: 'Pages (nav)', widgets: 'Widgets (iframes)', slots: 'Slots (topbar)', translations: 'Traductions (i18n)',
   integrations: 'Intégrations', auth: 'Authentification JWT', backup: 'Backup automatique', addonUpdates: 'Mises à jour', deploy: 'Déploiement', env: 'Variables d\'env',
-  official: 'Addons officiels', free: 'gratuit', promocodes: 'Codes promo', referral: 'Parrainage', status: 'Statut & incidents', security: 'Sécurité — BloumeID',
+  official: 'Addons officiels', free: 'gratuit', promocodes: 'Codes promo', referral: 'Parrainage', status: 'Statut & incidents', security: 'Sécurité — BloumeID', nodes: 'Nodes — serveurs IPv4 / IPv6',
   apiRef: 'Référence API', zones: 'Zones disponibles', icons: 'Icônes Lucide',
 };
 const EN: Labels = {
@@ -160,7 +161,7 @@ const EN: Labels = {
   pools: 'Proxy pools (categories)', vpn: 'VPN in categories', addonSystem: 'Add-on system', overview: 'Overview', quickstart: 'Quick start',
   manifest: 'Manifest', fullRef: 'Full reference', pages: 'Pages (nav)', widgets: 'Widgets (iframes)', slots: 'Slots (top bar)', translations: 'Translations (i18n)',
   integrations: 'Integrations', auth: 'JWT authentication', backup: 'Automatic backup', addonUpdates: 'Updates', deploy: 'Deployment', env: 'Environment variables',
-  official: 'Official add-ons', free: 'free', promocodes: 'Promo Codes', referral: 'Referral', status: 'Status & incidents', security: 'Security — BloumeID',
+  official: 'Official add-ons', free: 'free', promocodes: 'Promo Codes', referral: 'Referral', status: 'Status & incidents', security: 'Security — BloumeID', nodes: 'Nodes — IPv4 / IPv6 servers',
   apiRef: 'API reference', zones: 'Available zones', icons: 'Lucide icons',
 };
 

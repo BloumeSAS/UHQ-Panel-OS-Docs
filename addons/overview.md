@@ -72,7 +72,7 @@ Stocke le manifest en cache (DB)
 
 ## Addons officiels
 
-Ces **10 addons** sont **gratuits**, open-source (MIT), publiés par Bloume SAS et visibles directement dans l'onglet **Extensions** du panel (`Admin → Extensions`).
+Ces **11 addons** sont **gratuits**, open-source (MIT), publiés par Bloume SAS et visibles directement dans l'onglet **Extensions** du panel (`Admin → Extensions`).
 
 | Addon | Description | Dépend de | Licence |
 |---|---|---|---|
@@ -86,6 +86,7 @@ Ces **10 addons** sont **gratuits**, open-source (MIT), publiés par Bloume SAS 
 | [Parrainage](/addons/official/referral) | Lien et code de parrainage, commission créditée sur le Wallet, bonus de bienvenue, délai de protection | Wallet, Orders | <span class="badge-free">✓ Gratuit</span> |
 | [Statut & incidents](/addons/official/status) | Page de statut publique, disponibilité 90 jours, détection automatique des pannes et redéploiements, alertes | — | <span class="badge-free">✓ Gratuit</span> |
 | [Sécurité (BloumeID)](/addons/official/security) | Empreinte d'appareil (BloumeID, ThumbmarkJS, FingerprintJS, Fingerprint.com) sur connexion, inscription et mot de passe oublié : robots, navigateurs falsifiés, multi-comptes | — | <span class="badge-free">✓ Gratuit</span> |
+| [Nodes](/addons/official/nodes) | Vos serveurs IPv4 / IPv6 transformés en proxies : installation en une commande (Docker), toutes les IP d'un /64 IPv6, supervision et actions à distance, catégorie dédiée | — | <span class="badge-free">✓ Gratuit</span> |
 
 ### Déploiement
 
