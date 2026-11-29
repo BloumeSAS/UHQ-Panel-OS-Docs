@@ -21,17 +21,39 @@ Agent ───────────┘ heartbeat every 5 s (stats, IPs) ◄�
 ## Install a node
 
 1. **Extensions → Nodes → Enable**.
-2. **Settings → Extensions → Nodes**: set the **public panel URL** (e.g. `https://panel.example.com`), reachable from the servers.
-3. **Nodes** page → **Add a node** (name, port, number of IPv6, extra IPv4, IPv6 prefix if needed).
-4. Copy the command and paste it on the server over SSH (root or sudo):
+2. Open the **Nodes** page: the install command is shown right there (single use, valid 2 h, renewed after each install). The panel address is **detected automatically** from the address you open it with.
+3. Paste the command on the server over SSH (root or sudo):
 
 ```bash
 curl -fsSL "https://panel.example.com/addon-proxy/nodes/api/agent/install.sh?t=…" | sudo bash
 ```
 
-The script installs Docker if needed, builds the agent **on the server**, starts it (automatic restart) and opens the port in `ufw` / `firewalld`. Also open the port in your host's firewall if it has one.
+4. When the node is **online**, click **Create the category**: its IPs appear in **Proxy pool** ("Node" provider, exit IP shown). Assign that category to proxy accounts.
 
-5. When the node is **online**, click **Create the category**: its IPs appear in **Proxy pool** ("Node" provider, exit IP shown). Assign that category to proxy accounts.
+### What the script does
+
+**1. Checks, before touching the system** — the script stops with a clear message (and changes nothing) if:
+
+| Check | Condition |
+|---|---|
+| Rights | run as root |
+| System | Linux, x86_64 or arm64 |
+| Disk | at least 3 GB free |
+| Memory | at least 256 MB free (warning below 512 MB) |
+| Panel | name resolved (DNS) and reachable over HTTPS, over IPv4 or IPv6 — on an IPv6-only server facing an IPv4-only panel, the error says to add an IPv6 (AAAA) to the panel or a DNS64/NAT64 |
+| Exits | at least one public IPv4 or IPv6; a summary is shown: `dual-stack`, `ipv4-only` or `ipv6-only`, with the detected addresses |
+
+**2. Questions** (with a default value, press Enter to accept): node name (hostname), proxy port, confirmation.
+- If the port is already used by another service, another one is offered.
+- If a UHQ node is already installed on this server, the script offers to **replace** it: the same node is kept in the panel (same category, same pool lines).
+
+Without an interactive terminal (automated install), defaults are used; available variables: `UHQ_NAME`, `UHQ_PORT`, `UHQ_YES=1`.
+
+**3. Install**: Docker if needed, agent built and started (automatic restart), port opened in `ufw` / `firewalld`. Also open the port in your host's firewall if it has one.
+
+::: tip Detected address not reachable from the servers?
+If you open the panel through an internal address, enter the public address in **Settings → Extensions → Nodes** (optional "Override the panel URL" field).
+:::
 
 ::: info Dedicated category
 A node has **one** category, created only when you click. Its IPs never go into the shared stock or another category. If you delete the category in the panel, the IPs are removed from the pool.
@@ -85,8 +107,8 @@ An offline node (no news for 30 s by default) has its IPs taken out of service i
 
 | Setting | Default | Role |
 |---|---|---|
-| Public panel URL | — | address nodes call (required) |
-| Add-on URL | — | only if the add-on is deployed separately |
+| Address used by nodes | detected | panel address (or the separately deployed add-on), detected automatically |
+| Override the panel / add-on URL | — | optional, if the detected address is not reachable from the servers |
 | Proxy port | 28900 | for new nodes |
 | Listed IPv6 addresses | 256 | for new nodes (0 to 5000) |
 | Rotating lines | yes | |

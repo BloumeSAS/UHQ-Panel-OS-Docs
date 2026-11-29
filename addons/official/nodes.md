@@ -21,17 +21,39 @@ Agent ───────────┘ battement toutes les 5 s (stats, IP) 
 ## Installer une node
 
 1. **Extensions → Nodes → Activer**.
-2. **Paramètres → Extensions → Nodes** : renseignez l'**URL publique du panel** (ex. `https://panel.exemple.fr`), joignable depuis les serveurs.
-3. Page **Nodes** → **Ajouter une node** (nom, port, nombre d'IPv6, IPv4 supplémentaires, préfixe IPv6 si besoin).
-4. Copiez la commande et collez-la sur le serveur en SSH (root ou sudo) :
+2. Ouvrez la page **Nodes** : la commande d'installation y est affichée directement (usage unique, valable 2 h, renouvelée après chaque installation). L'adresse du panel est **détectée automatiquement** à partir de l'adresse par laquelle vous l'ouvrez.
+3. Collez la commande sur le serveur en SSH (root ou sudo) :
 
 ```bash
 curl -fsSL "https://panel.exemple.fr/addon-proxy/nodes/api/agent/install.sh?t=…" | sudo bash
 ```
 
-Le script installe Docker si besoin, construit l'agent **sur le serveur**, le démarre (redémarrage automatique) et ouvre le port dans `ufw` / `firewalld`. Ouvrez aussi le port dans le pare-feu de l'hébergeur s'il en a un.
+4. Quand la node est **en ligne**, cliquez sur **Créer la catégorie** : ses IP apparaissent dans **Pool de proxies** (fournisseur « Node », IP de sortie affichée). Attribuez cette catégorie aux comptes proxy.
 
-5. Quand la node est **en ligne**, cliquez sur **Créer la catégorie** : ses IP apparaissent dans **Pool de proxies** (fournisseur « Node », IP de sortie affichée). Attribuez cette catégorie aux comptes proxy.
+### Ce que fait le script
+
+**1. Vérifications, avant de toucher au système** — le script s'arrête avec un message clair (et ne modifie rien) si :
+
+| Vérification | Condition |
+|---|---|
+| Droits | exécuté en root |
+| Système | Linux, x86_64 ou arm64 |
+| Disque | au moins 3 Go libres |
+| Mémoire | au moins 256 Mo libres (avertissement sous 512 Mo) |
+| Panel | nom résolu (DNS) et joignable en HTTPS, en IPv4 ou en IPv6 — sur un serveur IPv6 seule face à un panel IPv4 seule, l'erreur indique d'ajouter une IPv6 (AAAA) au panel ou un DNS64/NAT64 |
+| Sorties | au moins une IPv4 ou une IPv6 publique ; un résumé est affiché : `dual-stack`, `ipv4-only` ou `ipv6-only`, avec les adresses détectées |
+
+**2. Questions** (avec une valeur par défaut, Entrée pour l'accepter) : nom de la node (nom d'hôte), port du proxy, confirmation.
+- Si le port est déjà utilisé par un autre service, un autre est proposé.
+- Si une node UHQ est déjà installée sur ce serveur, le script propose de la **remplacer** : la même fiche est reprise dans le panel (même catégorie, mêmes lignes du pool).
+
+Sans terminal interactif (installation automatisée), les valeurs par défaut sont utilisées ; variables possibles : `UHQ_NAME`, `UHQ_PORT`, `UHQ_YES=1`.
+
+**3. Installation** : Docker si besoin, construction et démarrage de l'agent (redémarrage automatique), ouverture du port dans `ufw` / `firewalld`. Ouvrez aussi le port dans le pare-feu de l'hébergeur s'il en a un.
+
+::: tip Adresse détectée non joignable depuis les serveurs ?
+Si vous ouvrez le panel par une adresse interne, renseignez l'adresse publique dans **Paramètres → Extensions → Nodes** (champ facultatif « Remplacer l'URL du panel »).
+:::
 
 ::: info Catégorie dédiée
 Une node n'a **qu'une** catégorie, créée seulement sur votre clic. Ses IP ne vont jamais dans le stock partagé ni dans une autre catégorie. Si vous supprimez la catégorie dans le panel, les IP sont retirées du pool.
@@ -85,8 +107,8 @@ Une node hors ligne (plus de nouvelles depuis 30 s par défaut) voit ses IP mise
 
 | Réglage | Défaut | Rôle |
 |---|---|---|
-| URL publique du panel | — | adresse que les nodes appellent (obligatoire) |
-| URL de l'addon | — | seulement si l'addon est déployé séparément |
+| Adresse utilisée par les nodes | détectée | adresse du panel (ou de l'addon déployé séparément), détectée automatiquement |
+| Remplacer l'URL du panel / de l'addon | — | facultatif, si l'adresse détectée n'est pas joignable depuis les serveurs |
 | Port du proxy | 28900 | pour les nouvelles nodes |
 | Adresses IPv6 listées | 256 | pour les nouvelles nodes (0 à 5000) |
 | Lignes rotatives | oui | |
