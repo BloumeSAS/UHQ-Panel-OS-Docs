@@ -98,6 +98,22 @@ The agent reapplies the network configuration on every start; Docker restarts th
 Only sites reachable over IPv6 see IPv6 addresses. Large sites often block a whole /64 at once.
 :::
 
+### IPv6 blocked by the host
+
+Some hosts (notably Proxmox VPS with an on-link /64 and the `fe80::1` gateway) only let the server's **main address** out: every other address of the prefix is filtered (anti-spoofing), even when added to the interface. The node card says so ("IPv6 blocked by the host") and IPv4 keeps working. No server setting can work around it: ask the host to **route the prefix to the server** (best) or to **lift the IPv6 filtering** on the machine. The agent retries by itself every 30 minutes (or right away with "Re-read network").
+
+If the interface carries a prefix wider than /64 (/48, /56), the agent first tries the whole prefix, then the /64 of the main address.
+
+Manual check on the server (replace the prefix):
+
+```bash
+ip -6 addr add 2001:db8:1:2::1234/128 dev eth0 nodad; sleep 2
+curl -6 -sS -m 8 --interface 2001:db8:1:2::1234 https://api6.ipify.org; echo " code=$?"
+ip -6 addr del 2001:db8:1:2::1234/128 dev eth0
+```
+
+If this times out (code 28) while the main address works, the host is filtering.
+
 ## Monitoring and actions
 
 Each node shows: status (online / offline / pending), CPU, RAM, disk, load, active and total connections, traffic, uptime, agent version, IPv4 / IPv6 count, pool sync status. The detail view adds **24-hour charts**, the IP list, configuration, proxy credentials and **agent logs**.

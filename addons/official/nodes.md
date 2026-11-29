@@ -98,6 +98,22 @@ La configuration réseau est réappliquée par l'agent à chaque démarrage ; Do
 Seuls les sites joignables en IPv6 voient les adresses IPv6. Les grands sites bloquent souvent un /64 entier d'un coup.
 :::
 
+### IPv6 bloquée par l'hébergeur
+
+Certains hébergeurs (notamment des VPS Proxmox avec un /64 « sur le lien » et la passerelle `fe80::1`) ne laissent sortir que l'**adresse principale** du serveur : toute autre adresse du préfixe est filtrée (anti-usurpation), même posée sur l'interface. La carte de la node l'indique (« IPv6 bloquée par l'hébergeur ») et l'IPv4 continue de fonctionner. Aucun réglage du serveur ne peut le contourner : demandez à l'hébergeur de **router le préfixe vers le serveur** (le mieux) ou de **lever le filtrage IPv6** de la machine. L'agent réessaie seul toutes les 30 minutes (ou tout de suite avec « Relire le réseau »).
+
+Si l'interface porte un préfixe plus large que /64 (/48, /56), l'agent essaie d'abord tout ce préfixe, puis le /64 de l'adresse principale.
+
+Vérification manuelle sur le serveur (remplacez le préfixe) :
+
+```bash
+ip -6 addr add 2001:db8:1:2::1234/128 dev eth0 nodad; sleep 2
+curl -6 -sS -m 8 --interface 2001:db8:1:2::1234 https://api6.ipify.org; echo " code=$?"
+ip -6 addr del 2001:db8:1:2::1234/128 dev eth0
+```
+
+Si cette commande expire (code 28) alors que l'adresse principale fonctionne, c'est un filtrage de l'hébergeur.
+
 ## Supervision et actions
 
 Chaque node affiche : état (en ligne / hors ligne / en attente), CPU, RAM, disque, charge, connexions actives et totales, trafic, durée de fonctionnement, version de l'agent, nombre d'IPv4 / IPv6, état de la synchronisation avec le pool. Le détail ajoute des **graphiques sur 24 h**, la liste des IP, la configuration, les identifiants du proxy et les **journaux de l'agent**.
