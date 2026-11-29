@@ -41,11 +41,22 @@ A node has **one** category, created only when you click. Its IPs never go into 
 
 | Type | What the node does |
 |---|---|
-| **IPv4** | every public IPv4 of the server; the **extra IPv4** you enter are added to the interface automatically |
-| **Routed IPv6 /64** | the whole prefix is usable: listed addresses (one pool line each) + the rotating line that picks a fresh address on each connection |
-| **On-link IPv6 /64** | the node answers neighbour discovery (NDP) for the listed addresses: only those are used |
+| **IPv4** | every public IPv4 of the server (main + failover); the **extra IPv4** you enter are added to the interface automatically |
+| **Routed IPv6** (/48, /56 or /64) | the whole prefix is usable: listed addresses (one pool line each) + the rotating line that picks a fresh address on each connection |
+| **On-link IPv6** | `ndppd` (bundled in the agent) answers neighbour discovery for the whole prefix; falls back to the listed addresses only if ndppd fails |
 
-The mode is detected automatically (exit test with a random address of the prefix) and shown on the node card.
+Private, Docker and ULA addresses (`10.x`, `192.168.x`, `fd00::`…) are ignored. On every start, the agent:
+
+1. detects the public IPv4 addresses and the widest IPv6 prefix (/48 > /56 > /64) and derives the **node type**: `dual-stack`, `ipv4-only` or `ipv6-only`;
+2. **repairs IPv6** if needed: without a default route, it enables `accept_ra=2` to get the gateway announced by the router, then tries the usual `fe80::1` gateway;
+3. enables `ip_nonlocal_bind` and the prefix local route, then **tests an exit** with a random address: if it fails (on-link prefix), it starts `ndppd` and tests again;
+4. sends its **capabilities** to the panel (type, IPv4, prefix, IPv6 mode, gateway, repair, SMTP), shown on the node card.
+
+An **IPv6-only** node has no IPv4 lines and no IPv4 fallback. A node whose IPv6 is unusable shows a warning and has no IPv6 lines.
+
+::: info Persistence
+The agent reapplies the network configuration on every start; Docker restarts the agent when the server boots. No systemd unit is installed on the host.
+:::
 
 - **One pool line per IP** (number of listed IPv6 configurable, up to 5000).
 - **Rotating lines** (option): one line that changes IPv4, one that changes IPv6 on every connection.
@@ -88,6 +99,7 @@ An offline node (no news for 30 s by default) has its IPs taken out of service i
 
 - **Single-use install command**, valid 2 h; afterwards each node has its **own secret** (only its fingerprint is stored). Reinstalling a node invalidates the old secret.
 - The node proxy requires its credentials **and** (by default) only accepts panel IPs. It refuses any destination to the server itself or a private network.
+- **Outbound SMTP blocked** (ports 25, 465, 587, IPv4 and IPv6) on two levels: the node proxy refuses these ports, and a dedicated `iptables` / `ip6tables` chain (`UHQ_NODE_SMTP`) rejects them for the node IPs only (the rest of the server is untouched). It is removed on uninstall.
 - Credentials are never shown to customers: they connect to the panel.
 - The agent runs as a **privileged** container on the host network: required to use every IP address. Use a server dedicated to this purpose.
 
@@ -96,6 +108,6 @@ An offline node (no news for 30 s by default) has its IPs taken out of service i
 | | |
 |---|---|
 | Server | Linux x86_64 / arm64 (Ubuntu, Debian, AlmaLinux, Rocky…), root access, outbound HTTPS to the panel |
-| IPv6 | a /64 assigned to the server (routed preferably) |
+| IPv6 | a /48, /56 or /64 assigned to the server (routed preferably) |
 
 Repo: [UHQ-Addon-Nodes](https://github.com/BloumeSAS/UHQ-Addon-Nodes) — internal port `3111`.

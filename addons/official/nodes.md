@@ -41,11 +41,22 @@ Une node n'a **qu'une** catégorie, créée seulement sur votre clic. Ses IP ne 
 
 | Type | Ce que fait la node |
 |---|---|
-| **IPv4** | toutes les IPv4 publiques du serveur ; les **IPv4 supplémentaires** saisies sont ajoutées à l'interface automatiquement |
-| **IPv6 /64 routé** | tout le préfixe est utilisable : les adresses listées (une ligne du pool chacune) + la ligne rotative qui tire une adresse neuve à chaque connexion |
-| **IPv6 /64 « sur le lien »** | la node répond aux demandes de voisinage (NDP) pour les adresses listées : seules celles-ci sont utilisées |
+| **IPv4** | toutes les IPv4 publiques du serveur (principale + failover) ; les **IPv4 supplémentaires** saisies sont ajoutées à l'interface automatiquement |
+| **IPv6 routé** (/48, /56 ou /64) | tout le préfixe est utilisable : les adresses listées (une ligne du pool chacune) + la ligne rotative qui tire une adresse neuve à chaque connexion |
+| **IPv6 « sur le lien »** | `ndppd` (inclus dans l'agent) répond aux demandes de voisinage pour tout le préfixe ; repli sur les seules adresses listées si ndppd échoue |
 
-Le mode est détecté automatiquement (test de sortie avec une adresse prise au hasard dans le préfixe) et affiché sur la carte de la node.
+Les adresses privées, Docker et ULA (`10.x`, `192.168.x`, `fd00::`…) sont ignorées. À chaque démarrage, l'agent :
+
+1. détecte les IPv4 publiques et le préfixe IPv6 le plus large (/48 > /56 > /64) et en déduit le **type de node** : `dual-stack`, `ipv4-only` ou `ipv6-only` ;
+2. **répare l'IPv6** si besoin : sans route par défaut, il active `accept_ra=2` pour récupérer la passerelle annoncée par le routeur, puis essaie la passerelle usuelle `fe80::1` ;
+3. active `ip_nonlocal_bind` et la route locale du préfixe, puis **teste une sortie** avec une adresse prise au hasard : si elle échoue (préfixe « sur le lien »), il démarre `ndppd` et refait le test ;
+4. envoie au panel ses **capacités** (type, IPv4, préfixe, mode IPv6, passerelle, réparation, SMTP), affichées sur la carte de la node.
+
+Une node **IPv6 seule** n'a pas de lignes IPv4 et pas de repli IPv4. Une node dont l'IPv6 est inutilisable affiche une alerte et n'a pas de lignes IPv6.
+
+::: info Persistance
+La configuration réseau est réappliquée par l'agent à chaque démarrage ; Docker relance l'agent au démarrage du serveur. Aucune unité systemd n'est installée sur l'hôte.
+:::
 
 - **Une ligne du pool par IP** (nombre d'IPv6 listées réglable, jusqu'à 5000).
 - **Lignes rotatives** (option) : une ligne qui change d'IPv4, une qui change d'IPv6 à chaque connexion.
@@ -88,6 +99,7 @@ Une node hors ligne (plus de nouvelles depuis 30 s par défaut) voit ses IP mise
 
 - **Commande d'installation à usage unique**, valable 2 h ; ensuite chaque node a son **propre secret** (seule son empreinte est stockée). Réinstaller une node invalide l'ancien secret.
 - Le proxy de la node exige ses identifiants **et** (par défaut) n'accepte que les IP du panel. Il refuse toute destination vers le serveur lui-même ou un réseau privé.
+- **SMTP sortant bloqué** (ports 25, 465, 587, en IPv4 et IPv6) à deux niveaux : le proxy de la node refuse ces ports, et une chaîne `iptables` / `ip6tables` dédiée (`UHQ_NODE_SMTP`) les rejette pour les IP de la node uniquement (le reste du serveur n'est pas touché). Elle est retirée à la désinstallation.
 - Les identifiants ne sont jamais montrés aux clients : ils se connectent au panel.
 - L'agent tourne en conteneur **privilégié** sur le réseau de l'hôte : nécessaire pour utiliser toutes les adresses IP. Utilisez un serveur dédié à cet usage.
 
@@ -96,6 +108,6 @@ Une node hors ligne (plus de nouvelles depuis 30 s par défaut) voit ses IP mise
 | | |
 |---|---|
 | Serveur | Linux x86_64 / arm64 (Ubuntu, Debian, AlmaLinux, Rocky…), accès root, HTTPS sortant vers le panel |
-| IPv6 | un /64 attribué au serveur (routé de préférence) |
+| IPv6 | un /48, /56 ou /64 attribué au serveur (routé de préférence) |
 
 Repo : [UHQ-Addon-Nodes](https://github.com/BloumeSAS/UHQ-Addon-Nodes) — port interne `3111`.
