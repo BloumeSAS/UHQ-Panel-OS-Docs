@@ -7,6 +7,14 @@
 Fonctionne seul. Requiert **UHQ Panel OS 2.17** ou plus récent.
 :::
 
+## 🎬 Vidéo
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:16px 0">
+  <iframe src="https://www.youtube-nocookie.com/embed/H7gjjAf0CHA" title="Addon Nodes — installation, ajout d’une node et suivi" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+
+Vidéo : installation, ajout d'une node et suivi — [la regarder sur YouTube](https://youtu.be/H7gjjAf0CHA).
+
 ## Fonctionnement
 
 ```
@@ -49,7 +57,9 @@ curl -fsSL "https://panel.exemple.fr/addon-proxy/nodes/api/agent/install.sh?t=�
 
 Sans terminal interactif (installation automatisée), les valeurs par défaut sont utilisées ; variables possibles : `UHQ_NAME`, `UHQ_PORT`, `UHQ_YES=1`.
 
-**3. Installation** : Docker si besoin, construction et démarrage de l'agent (redémarrage automatique), ouverture du port dans `ufw` / `firewalld`. Ouvrez aussi le port dans le pare-feu de l'hébergeur s'il en a un.
+**3. Installation** : Docker si besoin, construction et démarrage de l'agent (redémarrage automatique), ouverture du port dans `ufw` / `firewalld`. Les étapes longues affichent un indicateur d'attente ; leur détail est écrit dans `/tmp/uhq-node-install.log` et affiché seulement en cas d'échec. Ouvrez aussi le port dans le pare-feu de l'hébergeur s'il en a un.
+
+**Suivi dans le panel** : dès que la commande est lancée, la page Nodes affiche le serveur « en cours d'installation » avec l'étape atteinte (vérifications, configuration, Docker, construction, démarrage). Si l'installation est interrompue sur le serveur (Ctrl+C, session SSH fermée), elle disparaît du panel ; si elle échoue, la raison reste affichée 10 minutes.
 
 ::: tip Adresse détectée non joignable depuis les serveurs ?
 Si vous ouvrez le panel par une adresse interne, renseignez l'adresse publique dans **Paramètres → Extensions → Nodes** (champ facultatif « Remplacer l'URL du panel »).
@@ -65,7 +75,7 @@ Une node n'a **qu'une** catégorie, créée seulement sur votre clic. Ses IP ne 
 |---|---|
 | **IPv4** | toutes les IPv4 publiques du serveur (principale + failover) ; les **IPv4 supplémentaires** saisies sont ajoutées à l'interface automatiquement |
 | **IPv6 routé** (/48, /56 ou /64) | tout le préfixe est utilisable : les adresses listées (une ligne du pool chacune) + la ligne rotative qui tire une adresse neuve à chaque connexion |
-| **IPv6 « sur le lien »** | `ndppd` (inclus dans l'agent) répond aux demandes de voisinage pour tout le préfixe ; repli sur les seules adresses listées si ndppd échoue |
+| **IPv6 « sur le lien »** | `ndppd` (inclus dans l'agent) répond aux demandes de voisinage pour tout le préfixe ; si cela ne suffit pas, les adresses listées sont posées directement sur l'interface (le noyau y répond lui-même) et seules celles-ci sont utilisées |
 
 Les adresses privées, Docker et ULA (`10.x`, `192.168.x`, `fd00::`…) sont ignorées. À chaque démarrage, l'agent :
 
@@ -98,6 +108,7 @@ Chaque node affiche : état (en ligne / hors ligne / en attente), CPU, RAM, disq
 | Arrêter / démarrer le proxy | la node reste connectée mais n'accepte plus de connexions ; ses IP ne sont plus utilisées |
 | Mettre à jour | l'agent est reconstruit sur le serveur puis remplacé (30 s à 2 min) ; l'ancien n'est retiré qu'après une construction réussie |
 | Relire le réseau | redétecte les IP et le préfixe IPv6 |
+| Diagnostic réseau | état IPv6 détaillé (adresses, routes, réglages du noyau, ndppd, test de sortie avec l'adresse principale puis une adresse au hasard), dans l'onglet Journaux |
 | Régénérer les IPv6 / changer le mot de passe | les lignes du pool sont mises à jour automatiquement |
 | Supprimer | retire les IP du pool ; option : désinstaller l'agent du serveur, supprimer la catégorie |
 

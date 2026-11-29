@@ -7,6 +7,14 @@
 Works on its own. Requires **UHQ Panel OS 2.17** or later.
 :::
 
+## 🎬 Video
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:16px 0">
+  <iframe src="https://www.youtube-nocookie.com/embed/H7gjjAf0CHA" title="Nodes add-on — install, add a node and monitoring" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+
+Video: install, adding a node and monitoring — [watch it on YouTube](https://youtu.be/H7gjjAf0CHA) (in French).
+
 ## How it works
 
 ```
@@ -49,7 +57,9 @@ curl -fsSL "https://panel.example.com/addon-proxy/nodes/api/agent/install.sh?t=�
 
 Without an interactive terminal (automated install), defaults are used; available variables: `UHQ_NAME`, `UHQ_PORT`, `UHQ_YES=1`.
 
-**3. Install**: Docker if needed, agent built and started (automatic restart), port opened in `ufw` / `firewalld`. Also open the port in your host's firewall if it has one.
+**3. Install**: Docker if needed, agent built and started (automatic restart), port opened in `ufw` / `firewalld`. Long steps show a progress indicator; their details go to `/tmp/uhq-node-install.log` and are only shown on failure. Also open the port in your host's firewall if it has one.
+
+**Tracking in the panel**: as soon as the command runs, the Nodes page shows the server "installing" with the current step (checks, configuration, Docker, build, start). If the install is interrupted on the server (Ctrl+C, SSH session closed), it disappears from the panel; if it fails, the reason stays visible for 10 minutes.
 
 ::: tip Detected address not reachable from the servers?
 If you open the panel through an internal address, enter the public address in **Settings → Extensions → Nodes** (optional "Override the panel URL" field).
@@ -65,7 +75,7 @@ A node has **one** category, created only when you click. Its IPs never go into 
 |---|---|
 | **IPv4** | every public IPv4 of the server (main + failover); the **extra IPv4** you enter are added to the interface automatically |
 | **Routed IPv6** (/48, /56 or /64) | the whole prefix is usable: listed addresses (one pool line each) + the rotating line that picks a fresh address on each connection |
-| **On-link IPv6** | `ndppd` (bundled in the agent) answers neighbour discovery for the whole prefix; falls back to the listed addresses only if ndppd fails |
+| **On-link IPv6** | `ndppd` (bundled in the agent) answers neighbour discovery for the whole prefix; if that is not enough, the listed addresses are added directly to the interface (the kernel answers for them) and only those are used |
 
 Private, Docker and ULA addresses (`10.x`, `192.168.x`, `fd00::`…) are ignored. On every start, the agent:
 
@@ -98,6 +108,7 @@ Each node shows: status (online / offline / pending), CPU, RAM, disk, load, acti
 | Stop / start the proxy | the node stays connected but accepts no connections; its IPs are no longer used |
 | Update | the agent is rebuilt on the server then replaced (30 s to 2 min); the old one is removed only after a successful build |
 | Re-read network | re-detects IPs and the IPv6 prefix |
+| Network diagnostics | detailed IPv6 status (addresses, routes, kernel settings, ndppd, exit test with the main address then a random one), in the Logs tab |
 | Regenerate IPv6 / change password | pool lines are updated automatically |
 | Delete | removes the IPs from the pool; options: uninstall the agent from the server, delete the category |
 
