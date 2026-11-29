@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.17.x
+
+### v2.17.0 — Addon Nodes : vos serveurs IPv4 / IPv6 en proxies
+- Nouvel addon officiel **Nodes** : vos serveurs IPv4 / IPv6 transformés en proxies (installation en une commande, toutes les IP d'un /64, supervision et actions à distance, catégorie dédiée).
+- Pool de proxies : IP de sortie et badge « Node » pour les lignes d'une node.
+- [UHQ Panel OS v2.17.0](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.17.0)
+
 ## v2.16.x
 
 ### v2.16.3 — VPN : essai immédiat d'un autre VPN, faux VPN écartés
