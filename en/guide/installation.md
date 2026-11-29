@@ -8,6 +8,18 @@
 
 Video: install, test and overview — [watch it on YouTube](https://youtu.be/bF2yE-W-93s) (in French).
 
+## Machine sizing
+
+| Profile | CPU | RAM | SSD disk | For |
+|---|---|---|---|---|
+| **Minimum** | 2 cores | 4 GB | 20 GB | starting and discovering the panel, with no particular configuration |
+| **Recommended** | 4 cores | 8 GB | 40 GB | production with pool, scraper / checker, categories and add-ons configured |
+| **Ideal** | 4 cores | 12 GB | 80 GB | no interruption or lag, even under heavy load (large pool, VPNs, many customers) |
+
+::: tip VPNs in categories
+Each active VPN tunnel uses 10 to 30 MB of memory: plan about 1 GB of extra RAM per 40 simultaneous tunnels.
+:::
+
 ## Requirements
 
 | Tool | Minimum version | Note |

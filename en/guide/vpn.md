@@ -37,7 +37,7 @@ The repository's `docker-compose.yml` already adds `cap_add: NET_ADMIN` and `dev
 
 An active VPN is a **process running all the time** (10 to 30 MB of memory, a bit of CPU): thousands cannot run at once. The panel **rotates** a limited number of tunnels and **replaces them regularly**, so that **every live VPN in the pool takes its turn**, even with 5,000 of them:
 
-- **Maximum simultaneous tunnels** (default **15**, max **100**, routing table limit);
+- **Maximum simultaneous tunnels** (default **100**, max **5000**; **OpenVPN** tunnels stay limited to **100** — routing tables — WireGuard, V2Ray and SSH have no such limit);
 - **Rotation every N minutes** (default **10**, `0` = no rotation): part of the active tunnels (**34%** by default) is replaced by those unused for the longest — last known alive first, then never-tried ones;
 - **Discovery**: besides active tunnels, a few starts are attempted in parallel to find the live VPNs among thousands imported (a successful try above the cap is marked "alive" then stopped, and will serve in turn through rotation); dead ones are retried with increasing delay and last;
 - **A customer** sees their connections spread across the tunnels active at time T; over time, they are served by **all** live VPNs. Ongoing connections in a replaced tunnel are cut: avoid a very high percentage with a short rotation.

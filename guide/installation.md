@@ -8,6 +8,18 @@
 
 Vidéo : installation, test et aperçu — [la regarder sur YouTube](https://youtu.be/bF2yE-W-93s).
 
+## Configuration de la machine
+
+| Profil | CPU | RAM | Disque SSD | Pour quoi |
+|---|---|---|---|---|
+| **Minimum** | 2 cœurs | 4 Go | 20 Go | démarrer et découvrir le panel, sans configuration particulière |
+| **Recommandé** | 4 cœurs | 8 Go | 40 Go | production avec pool, scraper / checker, catégories et addons configurés |
+| **Idéal** | 4 cœurs | 12 Go | 80 Go | aucune interruption ni lenteur, même sous forte charge (gros pool, VPN, nombreux clients) |
+
+::: tip VPN dans les catégories
+Chaque tunnel VPN actif consomme 10 à 30 Mo de mémoire : prévoyez environ 1 Go de RAM supplémentaire par tranche de 40 tunnels simultanés.
+:::
+
 ## Prérequis
 
 | Outil | Version minimale | Remarque |
