@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.22.x
+
+### v2.22.0 — Pool : import de fichiers et dossiers
+- Pool : import de fichiers ou de dossiers de proxies (analyse automatique, doublons supprimés, test après import).
+- [UHQ Panel OS v2.22.0](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.22.0)
+
 ## v2.21.x
 
 ### v2.21.1 — Nodes : fin de la boucle IPv6
