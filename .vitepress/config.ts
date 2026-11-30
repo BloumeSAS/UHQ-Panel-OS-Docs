@@ -1,5 +1,7 @@
 import { defineConfig, type DefaultTheme } from 'vitepress';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fetchSponsors, sponsorsSvg } from './sponsors';
 
 // Dernière version publiée = première entrée "### vX.Y.Z" du changelog (mise à jour à chaque release).
 const latestVersion = (() => {
@@ -45,6 +47,7 @@ function nav(p: string, l: Labels): DefaultTheme.NavItem[] {
       items: [
         { text: 'Changelog', link: `${p}/changelog` },
         { text: 'GitHub', link: 'https://github.com/BloumeSAS/UHQ-Panel-OS' },
+        { text: '💛 Sponsors', link: `${p}/sponsors` },
       ],
     },
   ];
@@ -174,6 +177,10 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#e8632a' }],
   ],
 
+  // Image des sponsors (README de tous les dépôts) : https://uhq-panel-os-docs.bloume.fr/sponsors.svg, régénérée à chaque build.
+  async buildEnd(site) {
+    writeFileSync(join(site.outDir, 'sponsors.svg'), await sponsorsSvg(await fetchSponsors()));
+  },
   locales: {
     root: {
       label: 'Français',

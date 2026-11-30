@@ -6,6 +6,8 @@ RUN apk add --no-cache git
 COPY package*.json ./
 RUN npm install --no-audit --no-fund
 COPY . .
+# Sponsors GitHub (page /sponsors + image /sponsors.svg) : variable de build facultative, jamais copiée dans l'image finale.
+ARG GITHUB_SPONSORS_TOKEN
 RUN npm run build
 
 FROM nginx:alpine
