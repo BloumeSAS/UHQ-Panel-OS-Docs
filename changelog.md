@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.20.x
+
+### v2.20.0 — Nodes 1.7.0 : IPv6 fiable et installation autonome
+- Addon Nodes 1.7.0 : IPv6 fiable (/64 prioritaire, réessai automatique), installation autonome, lignes rotatives en doublon retirées.
+- [UHQ Panel OS v2.20.0](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.20.0)
+
 ## v2.19.x
 
 ### v2.19.2 — Nodes : IPv6 strict quand les IPv4 sont exclues
