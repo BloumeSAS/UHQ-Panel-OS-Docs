@@ -2,6 +2,10 @@
 
 ## v2.22.x
 
+### v2.22.2 — Nodes : plus de serveur figé
+- Addon Nodes 1.8.3 : plus de serveur figé avec des milliers d'adresses IPv6 (systemd-resolved).
+- [UHQ Panel OS v2.22.2](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.22.2)
+
 ### v2.22.1 — Nodes : fini les « hors ligne » à tort
 - Addon Nodes 1.8.2 : plus de « hors ligne » à tort pendant la préparation réseau.
 - [UHQ Panel OS v2.22.1](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.22.1)
