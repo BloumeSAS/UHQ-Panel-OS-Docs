@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.23.x
+
+### v2.23.0 — Nodes 1.9.0 : options d'installation et commandes
+- Addon Nodes 1.9.0 : options d'installation par interrupteurs, commandes de gestion sur la node, arrêt propre.
+- [UHQ Panel OS v2.23.0](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.23.0)
+
 ## v2.22.x
 
 ### v2.22.2 — Nodes : plus de serveur figé
