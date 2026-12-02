@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.24.x
+
+### v2.24.0 — Node 22, tar 8 et ws corrigés
+- Runtime Node 22 ; tar 8.1 (restauration de sauvegarde) et ws 8.23.1 : 0 faille connue.
+- [UHQ Panel OS v2.24.0](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.24.0)
+
 ## v2.23.x
 
 ### v2.23.0 — Nodes 1.9.0 : options d'installation et commandes
