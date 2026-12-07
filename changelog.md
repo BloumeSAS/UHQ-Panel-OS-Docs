@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.25.x
+
+### v2.25.0 — Options d'identifiant, règles de retry, journal des requêtes
+- Options facultatives dans l'identifiant (`-country-`, `-session-`, `-ttl-`) et endpoint `generate-username`.
+- Règles de retry par catégorie ou compte (Paramètres → Scraper).
+- Journal des requêtes servies et « Tester ma connexion » pour les clients.
+- Sauvegarde JSON complétée (catégories, IP, profils, invitations, clés API, règles).
+- [UHQ Panel OS v2.25.0](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.25.0)
+
 ## v2.24.x
 
 ### v2.24.2 — minimatch 11.0.10
