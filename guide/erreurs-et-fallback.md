@@ -54,3 +54,11 @@ La page **Codes d'erreur** du panel a un second onglet, **Codes HTTP des sites**
 Ces codes ne viennent **pas** du panel : ils sont renvoyés par le site visité (ou son CDN) et le proxy les transmet tels quels. **Règle simple : si l'en-tête `X-UHQ-Error` est présent, l'erreur vient du panel ; s'il est absent, elle vient du site.**
 
 Exemple — **303 See Other** : le site demande de récupérer la suite avec un GET à l'adresse `Location` (typique après un POST de connexion ou de formulaire). Un navigateur enchaîne tout seul ; un script qui ne suit pas les redirections reste sur le 303. L'IP ou le pays de sortie peuvent aussi changer la destination (page de vérification, page pays).
+
+## Règles de retry
+
+Paramètres → Scraper → **Règles de retry** : si un proxy amont répond avec un statut listé (`403`, `429`, `5xx`…), la requête est rejouée avec un **autre** proxy, de 1 à 5 fois. Options : bannir le proxy fautif (0 à 1440 min) et demander un autre pays (dans la limite du filtre pays du compte). Une règle de **compte** l'emporte sur celle de la **catégorie**.
+
+::: warning Limite
+Uniquement le HTTP en clair et sans corps de requête. En HTTPS (CONNECT) le proxy ne voit pas le statut : la règle ne s'applique pas. Le surcoût en trafic amont est borné (32 Ko par nouvel essai). Un bouton « Tester » indique si une règle s'appliquerait à un statut donné.
+:::

@@ -54,3 +54,11 @@ The panel's **Error codes** page has a second tab, **Site HTTP codes**: every co
 These codes do **not** come from the panel: they are returned by the visited site (or its CDN) and the proxy passes them on unchanged. **Simple rule: if the `X-UHQ-Error` header is present, the error comes from the panel; if it is absent, it comes from the site.**
 
 Example — **303 See Other**: the site asks to fetch the rest with a GET to the `Location` address (typical after a sign-in or form POST). A browser follows on its own; a script that does not follow redirects stays on the 303. The exit IP or country can also change the destination (verification page, country page).
+
+## Retry rules
+
+Settings → Scraper → **Retry rules**: when an upstream proxy answers with a listed status (`403`, `429`, `5xx`…), the request is replayed through **another** proxy, 1 to 5 times. Options: ban the faulty proxy (0–1440 min) and request another country (within the account's country filter). An **account** rule wins over a **category** rule.
+
+::: warning Limit
+Plain HTTP without request body only. With HTTPS (CONNECT) the proxy cannot see the status, so the rule does not apply. Extra upstream traffic is capped (32 KB per retry). A "Test" button tells whether a rule would apply to a given status.
+:::
