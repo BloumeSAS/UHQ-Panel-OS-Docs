@@ -61,3 +61,11 @@ On the first sign-in after an update, a window summarises the changes since the 
 ## Verify a backup
 
 **Settings → Backups → Verify**: analyses a backup file **without changing anything** (unknown fields, missing required fields, invalid dates, duplicates, orphan references, no administrator) and tells whether it can be restored.
+
+## Test my connection and latest requests
+
+In "My proxies" → **Connection**, customers can run a test (exit IP, country, latency) and see their 20 latest requests (host, method, duration, volume). The log is **in memory** (100 requests per account, lost on restart) and **never** shows the full URL, the content, the upstream proxy or its internal category. Admins get `GET /api/panel/monitoring/requests`, which adds upstream and category.
+
+## Usernames with options (API)
+
+`GET /api/v1/sub-user/generate-username?id=…&country=fr&session=abc&ttl=600` returns `account-country-fr-session-abc-ttl-600`. A country outside the account's filter is refused (403).

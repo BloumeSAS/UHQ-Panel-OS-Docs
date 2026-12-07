@@ -61,3 +61,11 @@ Sur le tableau de bord (carte « Premiers pas ») : **Charger des données de d�
 ## Vérifier une sauvegarde
 
 **Paramètres → Sauvegardes → Vérifier** : analyse un fichier de sauvegarde **sans rien modifier** (champs inconnus, champs obligatoires manquants, dates invalides, doublons, références orphelines, absence d'administrateur) et indique s'il est restaurable.
+
+## Tester ma connexion et dernières requêtes
+
+Dans « Mes proxies » → **Connexion**, le client peut lancer un test (IP de sortie, pays, latence) et voir ses 20 dernières requêtes (hôte, méthode, durée, volume). Le journal est **en mémoire** (100 requêtes par compte, perdu au redémarrage) et ne montre **jamais** l'URL complète, le contenu, le proxy amont ni sa catégorie interne. Les administrateurs disposent de `GET /api/panel/monitoring/requests`, qui ajoute l'amont et la catégorie.
+
+## Identifiants avec options (API)
+
+`GET /api/v1/sub-user/generate-username?id=…&country=fr&session=abc&ttl=600` renvoie l'identifiant `compte-country-fr-session-abc-ttl-600`. Un pays hors du filtre du compte est refusé (403).
