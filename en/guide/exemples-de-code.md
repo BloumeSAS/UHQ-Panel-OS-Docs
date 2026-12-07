@@ -12,6 +12,25 @@ Append `-session-<text>` to the username: as long as the same value is used (and
 my-account-session-abc123
 ```
 
+## Username options (optional)
+
+You can extend the username for a single connection, **without changing the account settings**. Every option is optional and is appended to the username, in any order:
+
+| Option | Example | Effect |
+|---|---|---|
+| `-country-xx` | `my-account-country-fr` | picks the exit country (2-letter code) |
+| `-session-text` | `my-account-session-abc123` | keeps the same exit IP |
+| `-ttl-seconds` | `my-account-session-abc123-ttl-600` | session duration, in seconds |
+
+```text
+my-account-country-fr-session-abc123-ttl-600
+```
+
+- Options **can only narrow** the account: if the account has a country filter (for example `FR,DE`), a country outside that list is refused with the `UHQ_COUNTRY_NOT_ALLOWED` error; `-ttl-` can shorten the account's session duration, never extend it.
+- A plain username (no options) works **exactly as before**. City and ASN are not supported yet.
+- An administrator can turn these options off under **Settings → Proxy** ("Username options").
+- The panel's connection generator (**Advanced options**) builds the username for you.
+
 ## curl
 
 ```bash

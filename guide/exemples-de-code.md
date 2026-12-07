@@ -12,6 +12,25 @@ Ajoutez `-session-<texte>` à l'identifiant : tant que la même valeur est utili
 mon-compte-session-abc123
 ```
 
+## Options dans l'identifiant (facultatif)
+
+Vous pouvez compléter l'identifiant pour une seule connexion, **sans rien changer aux réglages du compte**. Toutes les options sont facultatives et s'ajoutent à la suite de l'identifiant, dans n'importe quel ordre :
+
+| Option | Exemple | Effet |
+|---|---|---|
+| `-country-xx` | `mon-compte-country-fr` | choisit le pays de sortie (code à 2 lettres) |
+| `-session-texte` | `mon-compte-session-abc123` | garde la même IP de sortie |
+| `-ttl-secondes` | `mon-compte-session-abc123-ttl-600` | durée de la session, en secondes |
+
+```text
+mon-compte-country-fr-session-abc123-ttl-600
+```
+
+- Les options **ne peuvent que restreindre** le compte : si le compte a un filtre pays (par exemple `FR,DE`), un pays hors de cette liste est refusé avec l'erreur `UHQ_COUNTRY_NOT_ALLOWED` ; `-ttl-` peut raccourcir la durée de session du compte, jamais l'allonger.
+- Un identifiant classique (sans options) fonctionne **exactement comme avant**. La ville et l'ASN ne sont pas encore pris en charge.
+- Un administrateur peut désactiver ces options dans **Paramètres → Proxy** (« Options dans l'identifiant »).
+- Le générateur de connexion du panel (**Options avancées**) construit l'identifiant à votre place.
+
 ## curl
 
 ```bash
