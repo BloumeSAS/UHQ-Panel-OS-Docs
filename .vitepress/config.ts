@@ -20,7 +20,7 @@ const latestVersion = (() => {
 type Labels = {
   install: string; hosts: string; chooseHost: string; guide: string; start: string; startInstall: string; installation: string; install5: string;
   configuration: string; tour: string; golive: string; monitoring: string; emails: string; backups: string; customers: string; errors: string;
-  traffic: string; updates: string; autoupdate: string; pools: string; vpn: string; addonSystem: string; overview: string; quickstart: string;
+  traffic: string; updates: string; autoupdate: string; pools: string; vpn: string; examples: string; resellers: string; addonSystem: string; overview: string; quickstart: string;
   manifest: string; fullRef: string; pages: string; widgets: string; slots: string; translations: string; integrations: string; auth: string;
   backup: string; addonUpdates: string; deploy: string; env: string; official: string; free: string; promocodes: string; referral: string;
   status: string; security: string; nodes: string; apiRef: string; zones: string; icons: string;
@@ -91,6 +91,8 @@ function sidebar(p: string, l: Labels): DefaultTheme.Sidebar {
           { text: 'Docker & Coolify', link: `${p}/guide/docker` },
           { text: l.pools, link: `${p}/guide/proxy-pools` },
           { text: l.vpn, link: `${p}/guide/vpn` },
+          { text: l.examples, link: `${p}/guide/exemples-de-code` },
+          { text: l.resellers, link: `${p}/guide/revendeurs` },
         ],
       },
     ],
@@ -150,7 +152,7 @@ const FR: Labels = {
   installation: 'Installation', install5: 'Installer en 5 minutes', configuration: 'Configuration', tour: 'Visite guidée', golive: 'Mise en service',
   monitoring: 'Surveillance & alertes', emails: 'E-mails & modèles', backups: 'Sauvegardes & restauration', customers: 'Clients & support',
   errors: 'Erreurs & fallback', traffic: 'Trafic, quotas & multiplicateur', updates: 'Mises à jour & redémarrages', autoupdate: 'Mise à jour automatique',
-  pools: 'Proxy Pools (catégories)', vpn: 'VPN dans les catégories', addonSystem: 'Système d\'addons', overview: 'Vue d\'ensemble', quickstart: 'Démarrage rapide',
+  pools: 'Proxy Pools (catégories)', vpn: 'VPN dans les catégories', examples: 'Exemples de code', resellers: 'Pour les revendeurs', addonSystem: 'Système d\'addons', overview: 'Vue d\'ensemble', quickstart: 'Démarrage rapide',
   manifest: 'Manifest', fullRef: 'Référence complète', pages: 'Pages (nav)', widgets: 'Widgets (iframes)', slots: 'Slots (topbar)', translations: 'Traductions (i18n)',
   integrations: 'Intégrations', auth: 'Authentification JWT', backup: 'Backup automatique', addonUpdates: 'Mises à jour', deploy: 'Déploiement', env: 'Variables d\'env',
   official: 'Addons officiels', free: 'gratuit', promocodes: 'Codes promo', referral: 'Parrainage', status: 'Statut & incidents', security: 'Sécurité — BloumeID', nodes: 'Nodes — serveurs IPv4 / IPv6',
@@ -161,7 +163,7 @@ const EN: Labels = {
   installation: 'Installation', install5: 'Install in 5 minutes', configuration: 'Configuration', tour: 'Guided tour', golive: 'Go-live',
   monitoring: 'Monitoring & alerts', emails: 'E-mails & templates', backups: 'Backups & restore', customers: 'Customers & support',
   errors: 'Errors & fallback', traffic: 'Traffic, quotas & multiplier', updates: 'Updates & restarts', autoupdate: 'Automatic updates',
-  pools: 'Proxy pools (categories)', vpn: 'VPN in categories', addonSystem: 'Add-on system', overview: 'Overview', quickstart: 'Quick start',
+  pools: 'Proxy pools (categories)', vpn: 'VPN in categories', examples: 'Code examples', resellers: 'For resellers', addonSystem: 'Add-on system', overview: 'Overview', quickstart: 'Quick start',
   manifest: 'Manifest', fullRef: 'Full reference', pages: 'Pages (nav)', widgets: 'Widgets (iframes)', slots: 'Slots (top bar)', translations: 'Translations (i18n)',
   integrations: 'Integrations', auth: 'JWT authentication', backup: 'Automatic backup', addonUpdates: 'Updates', deploy: 'Deployment', env: 'Environment variables',
   official: 'Official add-ons', free: 'free', promocodes: 'Promo Codes', referral: 'Referral', status: 'Status & incidents', security: 'Security — BloumeID', nodes: 'Nodes — IPv4 / IPv6 servers',
