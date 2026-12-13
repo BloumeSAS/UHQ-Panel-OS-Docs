@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.27.x
+
+### v2.27.0 — Choix du service de détection VPN
+- Anti-VPN : choix du service de détection (proxycheck.io par défaut, ou VPNDetection), avec une clé API distincte pour chacun.
+- Changer de service vide le cache des vérifications.
+- Contribution de @UmanShahzad.
+- [UHQ Panel OS v2.27.0](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.27.0)
+
 ## v2.26.x
 
 ### v2.26.1 — Performance moteur et nodes IPv6
