@@ -35,14 +35,14 @@ Le `docker-compose.yml` du dépôt ajoute déjà `cap_add: NET_ADMIN` et `device
 
 ### Tunnels actifs et rotation : utiliser TOUS les VPN du pool
 
-Un VPN actif est un **processus qui tourne en permanence** (10 à 30 Mo de mémoire, un peu de CPU) : on ne peut donc pas en faire tourner des milliers en même temps. Le panel fait **tourner** un nombre limité de tunnels et les **remplace régulièrement**, de sorte que **tous les VPN vivants du pool servent à tour de rôle**, même s'il y en a 5 000 :
+Un VPN actif est un **tunnel qui tourne en permanence** (un peu de mémoire et de CPU). Les tunnels V2Ray / WireGuard / SSH sont **regroupés dans des processus partagés** (100 tunnels ≈ 60 Mo mesurés), les tunnels OpenVPN restent **un processus chacun** (10 à 30 Mo) : on ne peut donc pas en faire tourner un nombre illimité en même temps. Le panel fait **tourner** un nombre limité de tunnels et les **remplace régulièrement**, de sorte que **tous les VPN vivants du pool servent à tour de rôle**, même s'il y en a 5 000 :
 
-- **Tunnels simultanés maximum** (défaut **100**, maximum **5000** ; les tunnels **OpenVPN** sont limités à **2000** — compter 10 à 20 Mo de RAM chacun — WireGuard, V2Ray et SSH n'ont pas cette limite) ;
+- **Tunnels simultanés maximum** (défaut **100**, maximum **5000** ; les tunnels **OpenVPN** sont limités à **2000** — compter 10 à 20 Mo de RAM chacun — WireGuard, V2Ray et SSH n'ont pas cette limite et coûtent beaucoup moins) ;
 - **Rotation toutes les N minutes** (défaut **10**, `0` = pas de rotation) : une partie des tunnels actifs (**34 %** par défaut) est remplacée par ceux qui n'ont pas servi depuis le plus longtemps — les derniers connus vivants d'abord, puis ceux jamais essayés ;
 - **Découverte** : en plus des tunnels actifs, quelques démarrages sont tentés en parallèle pour trouver les VPN vivants parmi les milliers importés (un essai réussi au-delà du plafond est marqué « vivant » puis arrêté, il servira à son tour par la rotation) ; les morts sont retentés avec un délai croissant et en dernier ;
 - **Un client** voit ses connexions réparties sur les tunnels actifs à l'instant T ; dans le temps, il est servi par **tous** les VPN vivants. Les connexions en cours dans un tunnel remplacé sont coupées : évitez un pourcentage très élevé avec une rotation courte.
 
-Ces trois réglages sont dans **Paramètres → Scraper → VPN**. Le « nombre maximum de VPN » d'une source (jusqu'à 200) est un autre réglage : il limite ce que la source ajoute au pool. Comptez environ 1 Go de mémoire pour 40 tunnels simultanés.
+Ces trois réglages sont dans **Paramètres → Scraper → VPN**. Le « nombre maximum de VPN » d'une source (jusqu'à 200) est un autre réglage : il limite ce que la source ajoute au pool. Mesures (Docker, tunnels V2Ray/WireGuard/SSH, 100 par processus) : 500 tunnels ≈ 300 Mo, 2 000 ≈ 1,2 Go, 4 000 ≈ 2,3 Go. Le réglage **Tunnels par processus sing-box** (défaut 50, maximum 100 ; 1 = un processus par tunnel, ≈ 53 Mo chacun) pilote ce regroupement. OpenVPN : comptez 10 à 20 Mo par tunnel.
 
 *Exemple mesuré* : 40 serveurs VPNGate (Japon, Corée), 5 tunnels simultanés, rotation à la minute : 18 serveurs vivants trouvés en 2 minutes et **7 IP de sortie différentes** vues par un client en 5 minutes (plus que les 5 tunnels).
 
@@ -63,7 +63,7 @@ L'expiration retire la ligne du pool et arrête le tunnel (vérification toutes 
 - **Sites « générateurs de comptes »** (sshocean, jagovpn, sshmax, greenssh, vpnhack, cybertunnel, fastssh, opentunnel, howdy.id, akunssh, vpnjantit…) : ils créent un compte de 7 à 60 jours **par visiteur**, derrière un formulaire (souvent un captcha). Le panel ne crée pas de comptes en masse sur un service tiers et ne contourne pas les contrôles anti-robot : créez un compte vous-même sur le site, puis collez la configuration (lien V2Ray, `.conf` WireGuard, `ssh://…`) dans l'**import manuel** avec une **durée de vie** égale à celle du compte. Les listes publiques GitHub ci-dessus sont, elles, entièrement automatiques.
 - **Sites qui ne se lisent pas automatiquement** : ipspeed.info (contrôle anti-robot), VPNBook (fichiers servis par JavaScript avec identifiants partagés) et VPNJantit (un compte est créé par visiteur sur chaque serveur). Le panel ne contourne pas les contrôles anti-robot et ne crée pas de comptes en masse sur un service tiers : copiez-collez leurs configurations dans l'**import manuel**.
 - Le protocole affiché dans le Pool est celui du VPN (`openvpn`, `wireguard`, `vless`, `vmess`, `trojan`, `ss`, `hy2`) ; en interne chaque tunnel est servi comme un proxy local.
-- Mémoire : environ 10 à 30 Mo par tunnel.
+- Mémoire : V2Ray / WireGuard / SSH ≈ 0,6 à 1,2 Mo par tunnel (processus partagés) ; OpenVPN environ 10 à 30 Mo par tunnel.
 
 ## Sécurité
 
