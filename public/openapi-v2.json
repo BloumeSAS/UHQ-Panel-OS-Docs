@@ -1,0 +1,1425 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "UHQ Panel OS — API v2",
+    "version": "2.0",
+    "description": "API key only: send it in the `X-API-Key` header or as `Authorization: Bearer <key>`. The master key sees everything; a scoped key only its owner's accounts. Errors: `{ \"status\": \"error\", \"error\": { \"code\", \"message\" } }`."
+  },
+  "servers": [
+    {
+      "url": "https://your-panel.example.com"
+    }
+  ],
+  "paths": {
+    "/api/v2/openapi.json": {
+      "get": {
+        "operationId": "V2OpenApiController_openapi",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "v2"
+        ],
+        "security": []
+      }
+    },
+    "/api/v2/me": {
+      "get": {
+        "operationId": "V2CoreController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Who am I: key type and scopes.",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/endpoint": {
+      "get": {
+        "operationId": "V2CoreController_endpoint",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Public proxy endpoint (host and port).",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/balance": {
+      "get": {
+        "operationId": "V2CoreController_balance",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Traffic balance of your accounts (all accounts with the master key).",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/sessions": {
+      "get": {
+        "operationId": "V2CoreController_sessions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Active sticky sessions (your accounts only with a scoped key).",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/pool/stats": {
+      "get": {
+        "operationId": "V2CoreController_poolStats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Pool statistics by origin, protocol and provider.",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/pool/proxies": {
+      "get": {
+        "operationId": "V2CoreController_poolProxies",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "1-1000, default 100",
+            "schema": {}
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "source",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "manual",
+                "scraped",
+                "vpn"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "protocol",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "country",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Working proxies of the pool (no upstream credentials).",
+        "tags": [
+          "v2"
+        ]
+      },
+      "post": {
+        "operationId": "V2CoreController_importProxies",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportProxiesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Import proxies into the pool (master key).",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/pool/proxies/{id}": {
+      "delete": {
+        "operationId": "V2CoreController_deleteProxy",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete one proxy of the pool (master key).",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/categories": {
+      "get": {
+        "operationId": "V2CoreController_categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Categories with their working / total counts (simulated countries included).",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/pool/countries": {
+      "get": {
+        "operationId": "V2CoreController_countries",
+        "parameters": [
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Working proxies per country.",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/stats/live": {
+      "get": {
+        "operationId": "V2CoreController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Live engine figures and today traffic (master key).",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/stats/top-hosts": {
+      "get": {
+        "operationId": "V2CoreController_topHosts",
+        "parameters": [
+          {
+            "name": "period",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "year"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Top hosts over a period, all accounts (master key).",
+        "tags": [
+          "v2"
+        ]
+      }
+    },
+    "/api/v2/accounts": {
+      "get": {
+        "operationId": "V2AccountsController_list",
+        "parameters": [
+          {
+            "name": "blocked",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner_id",
+            "required": false,
+            "in": "query",
+            "description": "Master key only",
+            "schema": {}
+          },
+          {
+            "name": "pool",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "username, label or tag",
+            "schema": {}
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "1-500, default 100",
+            "schema": {}
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List accounts (paginated, searchable, filterable).",
+        "tags": [
+          "v2-accounts"
+        ]
+      },
+      "post": {
+        "operationId": "V2AccountsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAccountDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create an account (master key).",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/bulk": {
+      "post": {
+        "operationId": "V2AccountsController_bulk",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Block, unblock, reset usage or delete up to 1000 accounts (master key).",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}": {
+      "get": {
+        "operationId": "V2AccountsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read one account (with endpoint, state and usage).",
+        "tags": [
+          "v2-accounts"
+        ]
+      },
+      "patch": {
+        "operationId": "V2AccountsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccountDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update an account (master key). Only the fields sent are changed.",
+        "tags": [
+          "v2-accounts"
+        ]
+      },
+      "delete": {
+        "operationId": "V2AccountsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete an account (master key).",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/reset-usage": {
+      "post": {
+        "operationId": "V2AccountsController_resetUsage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reset the consumed traffic (master key).",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/add-traffic": {
+      "post": {
+        "operationId": "V2AccountsController_addTraffic",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddTrafficDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add gigabytes to the traffic limit, atomically (master key).",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/rotate-password": {
+      "post": {
+        "operationId": "V2AccountsController_rotatePassword",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Generate a new password (master key).",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/allowed-ips": {
+      "post": {
+        "operationId": "V2AccountsController_addIps",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListValuesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add allowed IPs.",
+        "tags": [
+          "v2-accounts"
+        ]
+      },
+      "put": {
+        "operationId": "V2AccountsController_setIps",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListValuesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Replace the allowed IPs (empty list = every address).",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/allowed-ips/remove": {
+      "post": {
+        "operationId": "V2AccountsController_removeIps",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListValuesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove allowed IPs.",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/blocked-domains": {
+      "post": {
+        "operationId": "V2AccountsController_addDomains",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListValuesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add blocked domains.",
+        "tags": [
+          "v2-accounts"
+        ]
+      },
+      "put": {
+        "operationId": "V2AccountsController_setDomains",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListValuesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Replace the blocked domains.",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/blocked-domains/remove": {
+      "post": {
+        "operationId": "V2AccountsController_removeDomains",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListValuesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove blocked domains.",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/connection": {
+      "get": {
+        "operationId": "V2AccountsController_connection",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ttl",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "session",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "country",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Connection details, optionally with username options (country, session, ttl).",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/proxy-list": {
+      "get": {
+        "operationId": "V2AccountsController_proxyList",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "count",
+            "required": false,
+            "in": "query",
+            "description": "1-1000, default 100",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Generate a sticky proxy list.",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/usage": {
+      "get": {
+        "operationId": "V2AccountsController_usage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "period",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "year"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Traffic over a period: totals, top hosts and detected errors.",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/activity": {
+      "get": {
+        "operationId": "V2AccountsController_activity",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Recent served requests and refused connections (kept in memory, lost on restart).",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    },
+    "/api/v2/accounts/{id}/sessions": {
+      "delete": {
+        "operationId": "V2AccountsController_clearSessions",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "x-api-key": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Close all sticky sessions of an account (next request gets a new exit IP).",
+        "tags": [
+          "v2-accounts"
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "x-api-key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      },
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "AddTrafficDto": {
+        "type": "object",
+        "properties": {
+          "gb": {
+            "type": "number",
+            "maximum": 1000000,
+            "minimum": 1,
+            "example": 5,
+            "description": "Gigabytes (1 GB = 10^9 bytes) added to the current limit"
+          }
+        },
+        "required": [
+          "gb"
+        ]
+      },
+      "BulkDto": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "minItems": 1,
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "action": {
+            "enum": [
+              "block",
+              "unblock",
+              "reset_usage",
+              "delete"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "ids",
+          "action"
+        ]
+      },
+      "CreateAccountDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "password": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 128
+          },
+          "allowed_ips": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "'*' or comma-separated IP addresses"
+          },
+          "threads_limit": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "traffic_limit_bytes": {
+            "type": "number",
+            "minimum": 0,
+            "description": "0 = unlimited"
+          },
+          "country_filter": {
+            "type": "string",
+            "maxLength": 1000,
+            "example": "US,FR"
+          },
+          "sticky_session_ttl": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2592000
+          },
+          "custom_proxies": {
+            "type": "string",
+            "maxLength": 200000
+          },
+          "bandwidth_limit": {
+            "type": "number",
+            "minimum": 0,
+            "description": "0 = unlimited"
+          },
+          "expires_at": {
+            "type": "string",
+            "nullable": true,
+            "example": "2027-01-31"
+          },
+          "tags": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "pool": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Category name (\"\" = global pool)"
+          },
+          "blocked_domains": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "owner_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Panel user id (\"\" = none)"
+          },
+          "username": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64,
+            "description": "Generated when omitted"
+          }
+        }
+      },
+      "ImportProxiesDto": {
+        "type": "object",
+        "properties": {
+          "proxies": {
+            "minItems": 1,
+            "maxItems": 5000,
+            "description": "One proxy per entry: ip:port, ip:port:user:pass or proto://[user:pass@]ip:port",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "proxies"
+        ]
+      },
+      "ListValuesDto": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "maxItems": 2000,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "values"
+        ]
+      },
+      "UpdateAccountDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "password": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 128
+          },
+          "allowed_ips": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "'*' or comma-separated IP addresses"
+          },
+          "threads_limit": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "traffic_limit_bytes": {
+            "type": "number",
+            "minimum": 0,
+            "description": "0 = unlimited"
+          },
+          "country_filter": {
+            "type": "string",
+            "maxLength": 1000,
+            "example": "US,FR"
+          },
+          "sticky_session_ttl": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2592000
+          },
+          "custom_proxies": {
+            "type": "string",
+            "maxLength": 200000
+          },
+          "bandwidth_limit": {
+            "type": "number",
+            "minimum": 0,
+            "description": "0 = unlimited"
+          },
+          "expires_at": {
+            "type": "string",
+            "nullable": true,
+            "example": "2027-01-31"
+          },
+          "tags": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "pool": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Category name (\"\" = global pool)"
+          },
+          "blocked_domains": {
+            "type": "string",
+            "maxLength": 20000
+          },
+          "owner_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Panel user id (\"\" = none)"
+          },
+          "is_blocked": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

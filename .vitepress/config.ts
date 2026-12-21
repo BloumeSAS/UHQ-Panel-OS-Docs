@@ -92,6 +92,7 @@ function sidebar(p: string, l: Labels): DefaultTheme.Sidebar {
           { text: l.pools, link: `${p}/guide/proxy-pools` },
           { text: l.vpn, link: `${p}/guide/vpn` },
           { text: l.examples, link: `${p}/guide/exemples-de-code` },
+          { text: 'API v2', link: `${p}/guide/api-v2` },
           { text: l.resellers, link: `${p}/guide/revendeurs` },
         ],
       },
