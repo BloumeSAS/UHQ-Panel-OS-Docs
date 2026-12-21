@@ -15,6 +15,10 @@ All the panel's configuration and data (accounts, proxies, settings, history) li
 
 You can also run a backup **by hand** ("Run a backup" button) and download the `backup-db-….json` files.
 
+If the panel was down at the scheduled time (redeploy, outage), the missed backup is caught up a few minutes after it comes back.
+A backup making no progress for 10 minutes is aborted and reported as failed, and a local file only shows up in the list once it is
+completely written.
+
 ::: tip Do it right after installing
 Enable S3 backups **before** you have customers: that is what lets you recover everything if the VPS is wiped.
 :::

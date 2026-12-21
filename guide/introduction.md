@@ -52,6 +52,7 @@ Il combine dans une **image Docker unique** :
 | **Extensions** | Connexion d'addons externes par URL |
 | **Backup** | Sauvegardes planifiées locales ou S3, incluant les données des addons |
 | **API legacy** | `/api/v1/*` compatible anciens clients (clé API, Basic Auth) |
+| **[API v2](/guide/api-v2)** | `/api/v2/*`, routes REST, clé API seule, spécification OpenAPI |
 
 ---
 

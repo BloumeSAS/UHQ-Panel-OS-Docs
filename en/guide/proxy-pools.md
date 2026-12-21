@@ -359,7 +359,13 @@ Content-Type: application/json
 }
 ```
 
+## The three origins on the Pool page
+
+The **Proxy pool** page separates **My proxies** (added by hand or by your nodes), **Scraper** and **VPN**; chips filter by category, and import and export follow the selected section.
+
 ## Anti-VPN (since v2.4.36)
+
+The free **Local database** mode needs no account: since v2.30.0 the GeoLite2-ASN database downloads and renews itself.
 
 Each pool can enable the **Anti-VPN** option (`antiVpnEnabled`, panel → Proxy Pools → create/edit). Once on, any authenticated connection on this pool whose **client IP** (not the upstream — the IP of the person connecting to your proxy) is identified as a VPN/hosting provider is:
 1. **Refused** immediately (`403 Forbidden`, before any thread is counted);

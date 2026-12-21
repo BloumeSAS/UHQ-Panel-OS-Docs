@@ -15,6 +15,10 @@ Toute la configuration et les données du panel (comptes, proxies, réglages, hi
 
 Vous pouvez aussi lancer une sauvegarde **à la main** (bouton « Lancer une sauvegarde ») et télécharger les fichiers `backup-db-….json`.
 
+Si le panel était arrêté à l'heure prévue (redéploiement, panne), la sauvegarde manquée est rattrapée quelques minutes après la
+reprise. Une sauvegarde sans aucune progression pendant 10 minutes est abandonnée et signalée en échec, et un fichier local n'apparaît
+dans la liste qu'une fois entièrement écrit.
+
 ::: tip À faire dès l'installation
 Activez les sauvegardes S3 **avant** d'avoir des clients : c'est ce qui permet de tout retrouver si le VPS est réinitialisé.
 :::

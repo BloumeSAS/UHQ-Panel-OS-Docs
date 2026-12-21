@@ -52,6 +52,7 @@ It combines in a **single Docker image**:
 | **Extensions** | Connect external add-ons by URL |
 | **Backup** | Scheduled local or S3 backups, including add-on data |
 | **Legacy API** | `/api/v1/*` compatible with older clients (API key, Basic Auth) |
+| **[API v2](/en/guide/api-v2)** | `/api/v2/*`, REST routes, API key only, OpenAPI specification |
 
 ---
 
