@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.30.x
+
+### v2.30.0 — API v2, pool repensé, VPN plus rapides, sauvegardes fiabilisées
+- API v2 (`/api/v2`) avec spécification OpenAPI ; la v1 reste inchangée.
+- Pool de proxies : sections Mes proxies / Scraper / VPN et filtre par catégorie.
+- VPN : démarrage plus rapide, mémoire stabilisée, rotation par IP de sortie, fenêtre allégée.
+- Anti-VPN « Base locale » : plus aucun compte MaxMind.
+- Sauvegardes, journaux et ports sortants corrigés ; correctif de sécurité sur les clés à portée réduite.
+- [UHQ Panel OS v2.30.0](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.30.0)
+
 ## v2.29.x
 
 ### v2.29.0 — VPN ultra-léger, anti-VPN gratuit, sauvegardes fiabilisées
