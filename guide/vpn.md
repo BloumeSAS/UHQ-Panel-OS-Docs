@@ -32,6 +32,10 @@ Le `docker-compose.yml` du dépôt ajoute déjà `cap_add: NET_ADMIN` et `device
 
 **Tous** les VPN du pool sont supervisés de la même façon — importés à la main, par URL ou par VPNGate : démarrage, test réel de l'IP de sortie et de la latence **toutes les minutes**, passage en « hors ligne » après 3 échecs, relance avec délai croissant. La différence avec une **source automatique** est seulement le **remplacement** : une source ajoute les nouveaux serveurs et retire ses VPN morts ; un VPN importé à la main reste jusqu'à ce que vous le supprimiez (ou qu'il expire).
 
+### Une IP de sortie, un tunnel (v2.30.1)
+
+Les listes publiques répètent souvent le même serveur sous des centaines de liens. Le panel ne garde qu'**un tunnel actif par IP de sortie** : les doublons sont écartés (leur nombre est affiché), leur place sert à essayer d'autres serveurs, et l'un d'eux reprend le relais si le tunnel gardé tombe. Le nombre de tunnels actifs est donc limité par le nombre de serveurs réellement différents de vos sources.
+
 ### Tunnels actifs et rotation : utiliser TOUS les VPN du pool
 
 Un VPN actif est un **tunnel qui tourne en permanence** (un peu de mémoire et de CPU). Les tunnels V2Ray / WireGuard / SSH sont **regroupés dans des processus partagés** (100 tunnels ≈ 60 Mo mesurés), les tunnels OpenVPN restent **un processus chacun** (10 à 30 Mo) : on ne peut donc pas en faire tourner un nombre illimité en même temps. Le panel fait **tourner** un nombre limité de tunnels et les **remplace régulièrement**, de sorte que **tous les VPN vivants du pool servent à tour de rôle**, même s'il y en a 5 000 :

@@ -28,6 +28,10 @@ The repository's `docker-compose.yml` already adds `cap_add: NET_ADMIN` and `dev
 2. A real test measures the exit IP and latency; the VPN is marked **active** or **offline** (the regular checker does not test them).
 3. The engine sends customers' connections into the chosen VPN's tunnel. A failing VPN is restarted with an increasing delay.
 
+### One exit IP, one tunnel (v2.30.1)
+
+Public lists often repeat the same server under hundreds of links. The panel keeps only **one active tunnel per exit IP**: duplicates are set aside (their count is shown), their slot is used to try other servers, and one of them takes over if the kept tunnel drops. The number of active tunnels is therefore limited by how many really different servers your sources contain.
+
 ### Automatic checks: every VPN, not just those from a source
 
 **Every** VPN in the pool is supervised the same way — imported by hand, by URL or by VPNGate: start, real test of exit IP and latency **every minute**, "offline" after 3 failures, restart with increasing delay. The only difference with an **automatic source** is **replacement**: a source adds new servers and removes its dead VPNs; a manually imported VPN stays until you delete it (or it expires).
