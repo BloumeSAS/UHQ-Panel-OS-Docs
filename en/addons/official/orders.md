@@ -130,7 +130,7 @@ Besides the Wallet balance, Orders can accept bank cards (Stripe) and crypto (NO
 
 | Gateway | Required fields | Webhook to set up on their side |
 |---|---|---|
-| Stripe | Publishable key, secret key, webhook secret | `<add-on domain>/api/payments/stripe/webhook` — event `checkout.session.completed` |
+| Stripe | Publishable key, secret key, webhook secret | `<add-on domain>/api/payments/stripe/webhook` — events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired` |
 | NOWPayments | API key, IPN key | `<add-on domain>/api/payments/nowpayments/webhook` |
 
 An order paid through one of these gateways stays **`pending`** (never charged, never delivered) until the matching webhook confirms the payment — the Wallet balance still charges and delivers immediately as before. No bank data goes through the add-on: payment is handled entirely by Stripe/NOWPayments, only the confirmation (signed webhook) comes back here.

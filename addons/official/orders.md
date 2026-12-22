@@ -130,7 +130,7 @@ En plus du solde Wallet, Orders peut accepter la carte bancaire (Stripe) et la c
 
 | Passerelle | Champs requis | Webhook à configurer chez eux |
 |---|---|---|
-| Stripe | Clé publiable, clé secrète, secret webhook | `<domaine de l'addon>/api/payments/stripe/webhook` — événement `checkout.session.completed` |
+| Stripe | Clé publiable, clé secrète, secret webhook | `<domaine de l'addon>/api/payments/stripe/webhook` — événements `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired` |
 | NOWPayments | Clé API, clé IPN | `<domaine de l'addon>/api/payments/nowpayments/webhook` |
 
 Une commande payée par l'une de ces passerelles reste **`pending`** (jamais débitée, jamais livrée) tant que le webhook correspondant n'a pas confirmé le paiement — le solde Wallet, lui, continue de débiter et livrer immédiatement comme avant. Aucune donnée bancaire ne transite par l'addon : le paiement est entièrement géré par Stripe/NOWPayments, seule la confirmation (webhook signé) revient ici.
