@@ -135,6 +135,14 @@ Chacun peut charger et traiter jusqu'à ~150 000 proxies — le cumul de RAM/CPU
 - **Défaut :** `3`
 - Nombre de vérifications consécutives échouées avant qu'un proxy soit considéré **définitivement mort** et ignoré. Fonctionne uniquement si `skipDeadProxies` est activé.
 
+### `deadProxyPurge`
+- **Défaut :** `off` (depuis la v2.31)
+- Purge automatique du pool à la fin de chaque cycle du checker : `archived` supprime les morts définitifs, `ko` supprime tout proxy dont le checker a confirmé l'échec. Jamais supprimés : blacklistés, tunnels VPN, lignes de node, catégories « toujours en ligne » ou sans checker. La purge est sautée si un cycle ne trouve aucun proxy vivant (panne réseau). Un proxy purgé peut revenir au prochain scraping, puis être retesté.
+
+### `deadProxyPurgeManual`
+- **Défaut :** `false`
+- Autorise la purge à supprimer aussi les proxies importés à la main.
+
 ### `auditLogRetentionMonths`
 - **Défaut :** `12`
 - Ancienneté (en mois) au-delà de laquelle les lignes du journal d'audit sont purgées automatiquement (tâche planifiée quotidienne, depuis v2.4.19). Contrairement au buffer de logs mémoire (2000 entrées) ou aux fichiers de logs (30 jours), le journal d'audit n'avait auparavant aucune rétention.
