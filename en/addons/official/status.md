@@ -35,8 +35,17 @@ A **widget** (compact banner) is also shown on the panel dashboard.
 | **Redeploy / update** | on restart, the interruption is measured (from the service stop to its return) and published: "Update deployed (2.14.2 → 2.15.0) — downtime: 1 min 12" |
 | **Restart without a version change** | "Service restart", with its duration |
 | **Panel restart between two checks** | detected thanks to the panel uptime (`uptimeSec` from `/health`, panel ≥ 2.15) |
+| **Proxy category down** (no working proxy left) | "Category … unavailable" incident; almost empty or down by more than half = "degraded" |
+| **VPN tunnels** | degraded below half of the tunnels, outage at zero |
+| **Proxy verification late** | degraded if no cycle for more than 3 intervals |
+| **Slow answers** (over 2 s, several times in a row) | panel "degraded" |
+| **Unstable component** (4 state changes within an hour) | "degraded" |
 
 An interruption's duration counts as **downtime** in the uptime bars. Simply **disabling / re-enabling** the add-on (panel still online) creates no incident.
+
+## Detail by category
+
+On the public page, clicking **Proxy pool** unfolds every category with its state and uptime. **Category names become public**: the "Detail the pool by category" setting turns it off. Requires panel **2.31** or later with the panel status page enabled.
 
 ## Publish by hand
 
