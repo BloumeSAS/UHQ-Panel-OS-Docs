@@ -35,8 +35,17 @@ Un **widget** (bandeau compact) s'affiche aussi sur le tableau de bord du panel.
 | **Redéploiement / mise à jour** | au redémarrage, l'interruption est mesurée (de l'arrêt du service à son retour) et publiée : « Mise à jour déployée (2.14.2 → 2.15.0) — interruption : 1 min 12 » |
 | **Redémarrage sans changement de version** | « Redémarrage du service », avec sa durée |
 | **Redémarrage du panel entre deux vérifications** | détecté grâce au temps de fonctionnement du panel (`uptimeSec` de `/health`, panel ≥ 2.15) |
+| **Catégorie de proxies en panne** (plus aucun proxy fonctionnel) | incident « Catégorie … indisponible » ; presque vide ou chute de plus de moitié = « dégradé » |
+| **Tunnels VPN** | dégradé sous la moitié des tunnels, panne à zéro |
+| **Vérification des proxies en retard** | dégradé si aucun cycle depuis plus de 3 intervalles |
+| **Réponses lentes** (plus de 2 s, plusieurs fois de suite) | panel « dégradé » |
+| **Composant instable** (4 changements d'état en une heure) | « dégradé » |
 
 La durée d'une interruption est comptée comme **indisponibilité** dans les barres de disponibilité. Une simple **désactivation / réactivation** de l'addon (panel resté en ligne) ne crée aucun incident.
+
+## Détail par catégorie
+
+Sur la page publique, un clic sur **Pool de proxies** déroule toutes les catégories avec leur état et leur disponibilité. Les **noms des catégories deviennent publics** : le réglage « Détailler le pool par catégorie » permet de le désactiver. Demande un panel **2.31** ou plus récent et la page d'état du panel activée.
 
 ## Publier à la main
 
