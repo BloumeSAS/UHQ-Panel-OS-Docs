@@ -19,8 +19,16 @@ Le `docker-compose.yml` du dépôt ajoute déjà `cap_add: NET_ADMIN` et `device
 
 - **VPNGate (automatique)** : choisissez le **ou les pays** (liste en direct avec le nombre de serveurs), le nombre de serveurs par pays (les meilleurs par score ; `0` = **tous** les serveurs du pays), la catégorie. Cochez **« Garder à jour automatiquement »** pour que le panel remplace les serveurs morts (resynchronisation toutes les 30 minutes).
 - **URL / abonnement** (v2.10.0) : adresse https d'une page, d'un fichier texte ou d'un **abonnement** (liste de liens `vless://` `vmess://` `trojan://` `ss://` `hy2://`, liste encodée en base64, configuration WireGuard / OpenVPN). Aperçu (nombre de configurations par protocole), nombre maximum de VPN (`0` = tous), **mise à jour automatique** (les VPN morts de la source sont remplacés). Seules les adresses publiques en https sont lues (réseau interne et redirections vers lui refusés). Testé sur une liste publique de 9 003 liens : VLESS, VMess et Shadowsocks établis avec de vraies IP de sortie.
-- **Import manuel** : collez un `.ovpn`, un `.conf` WireGuard ou une liste de liens (un par ligne), avec la catégorie et, facultativement, le pays (sinon détecté à partir de l'IP de sortie).
+- **Import manuel** : collez une liste de liens (un par ligne) ou **une** configuration `.ovpn` / `.conf`, ou choisissez **plusieurs fichiers d'un coup** (`.ovpn`, `.conf`, `.txt` — v2.33.0 : chaque fichier est importé, les fichiers non reconnus sont nommés ; 5 000 fichiers et 20 Mo maximum par import). Catégorie et, facultativement, pays (sinon détecté à partir de l'IP de sortie).
 - **Sources & état** : sources automatiques (activer/supprimer, synchroniser maintenant) et état des tunnels (actif, IP de sortie, latence, erreur).
+
+### Ce qui se passe juste après un import (v2.33.0)
+
+Un import lancé depuis le panel (manuel, URL / abonnement, VPNGate) est **testé tout de suite**, avant le stock en attente, même si le nombre maximum de tunnels est atteint (les VPN qui fonctionnent sont alors gardés pour la rotation).
+
+- Les **copies exactes** d'une configuration déjà connue sont ignorées ; leur nombre est affiché.
+- La fenêtre suit la progression : **testés**, **fonctionnent**, **IP de sortie déjà prise** (deux liens différents qui mènent au même serveur ne se repèrent qu'après connexion ; le second reste en réserve), **ne répondent pas**.
+- Un VPN importé n'est pas retiré par la limite de stock avant d'avoir été essayé.
 
 ## Fonctionnement
 
