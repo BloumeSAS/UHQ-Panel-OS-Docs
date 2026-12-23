@@ -45,7 +45,7 @@ Un VPN actif est un **tunnel qui tourne en permanence** (un peu de mémoire et d
 - **Découverte** : en plus des tunnels actifs, quelques démarrages sont tentés en parallèle pour trouver les VPN vivants parmi les milliers importés (un essai réussi au-delà du plafond est marqué « vivant » puis arrêté, il servira à son tour par la rotation) ; les morts sont retentés avec un délai croissant et en dernier ;
 - **Un client** voit ses connexions réparties sur les tunnels actifs à l'instant T ; dans le temps, il est servi par **tous** les VPN vivants. Les connexions en cours dans un tunnel remplacé sont coupées : évitez un pourcentage très élevé avec une rotation courte.
 
-Ces trois réglages sont dans **Paramètres → Scraper → VPN**. Le « nombre maximum de VPN » d'une source (jusqu'à 200) est un autre réglage : il limite ce que la source ajoute au pool. Mesures (Docker, tunnels V2Ray/WireGuard/SSH, 100 par processus) : 500 tunnels ≈ 300 Mo, 2 000 ≈ 1,2 Go, 4 000 ≈ 2,3 Go. Le réglage **Tunnels par processus sing-box** (défaut 50, maximum 100 ; 1 = un processus par tunnel, ≈ 53 Mo chacun) pilote ce regroupement. OpenVPN : comptez 10 à 20 Mo par tunnel.
+Ces trois réglages sont dans **Paramètres → Scraper → VPN**. Le « nombre maximum de VPN » d'une source (jusqu'à 200) est un autre réglage : il limite ce que la source ajoute au pool. Mesures (Docker, tunnels V2Ray/WireGuard/SSH, 100 par processus) : 500 tunnels ≈ 300 Mo, 2 000 ≈ 1,2 Go, 4 000 ≈ 2,3 Go. Le réglage **Tunnels par processus sing-box** (défaut 50, maximum 500 ; 1 = un processus par tunnel, ≈ 53 Mo chacun) pilote ce regroupement. OpenVPN : comptez 10 à 20 Mo par tunnel.
 
 *Exemple mesuré* : 40 serveurs VPNGate (Japon, Corée), 5 tunnels simultanés, rotation à la minute : 18 serveurs vivants trouvés en 2 minutes et **7 IP de sortie différentes** vues par un client en 5 minutes (plus que les 5 tunnels).
 
@@ -57,6 +57,18 @@ Beaucoup de configurations gratuites expirent après quelques jours. Chaque impo
 - **source mise à jour automatiquement** : le compteur **repart de zéro à chaque fois que la source publie encore le VPN** ; il expire donc N jours après la dernière publication (un VPN que la source ne liste plus disparaît au bout de N jours, ou plus tôt s'il est hors ligne).
 
 L'expiration retire la ligne du pool et arrête le tunnel (vérification toutes les 15 secondes).
+
+### Stock de VPN : limite et nettoyage automatique (v2.32.0)
+
+Les listes publiques publient des centaines de milliers de liens, presque tous morts ou en double. Le panel limite donc ce qu'il garde en base, réglage **Paramètres → Scraper & checker → VPN → « VPN conservés au maximum »** (défaut **50 000**, `0` = sans limite).
+
+- Au-delà de la limite, sont gardés dans l'ordre : les fichiers OpenVPN / WireGuard importés à la main et les lignes blacklistées, puis les VPN qui marchent, puis les jamais testés (un par serveur en priorité), puis ceux en échec. **Le reste est supprimé définitivement.**
+- Les **copies exactes** d'une même configuration (seul le nom affiché change) sont supprimées une fois, à la mise à jour.
+- Toutes les 10 minutes, les liens VPN et les configurations venant d'une source qui ont **échoué 3 fois** sont retirés, à condition qu'au moins un tunnel réponde (une panne réseau du serveur ne vide pas le stock). Un fichier OpenVPN / WireGuard importé à la main n'est jamais retiré.
+
+::: warning Avant de passer en 2.32.0
+Le nettoyage a lieu environ 20 secondes après le premier démarrage. Faites une **sauvegarde** avant la mise à jour ; pour garder plus de 50 000 VPN, définissez la variable d'environnement `VPN_MAX_STORED` sur le conteneur **avant** de mettre à jour.
+:::
 
 ## Limites à connaître
 
