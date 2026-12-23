@@ -135,6 +135,14 @@ Each can load and process up to ~150,000 proxies — the combined RAM/CPU of bot
 - **Default:** `3`
 - Number of consecutive failed checks before a proxy is considered **permanently dead** and ignored. Only works if `skipDeadProxies` is on.
 
+### `deadProxyPurge`
+- **Default:** `off` (since v2.31)
+- Automatic pool purge at the end of each checker cycle: `archived` deletes the permanently dead ones, `ko` deletes every proxy whose failure the checker confirmed. Never deleted: blacklisted, VPN tunnels, node lines, "always online" or unchecked categories. The purge is skipped when a cycle finds no live proxy at all (network outage). A purged proxy can come back with the next scrape and be tested again.
+
+### `deadProxyPurgeManual`
+- **Default:** `false`
+- Lets the purge delete manually imported proxies too.
+
 ### `auditLogRetentionMonths`
 - **Default:** `12`
 - Age (in months) beyond which audit log lines are purged automatically (daily scheduled task, since v2.4.19).
