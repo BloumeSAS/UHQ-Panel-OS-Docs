@@ -3,8 +3,8 @@
 > **Free Addon by [Bloume SAS](https://bloume.fr)**
 > Protège la **connexion**, l'**inscription** et le **mot de passe oublié** par empreinte d'appareil, grâce à **[BloumeID](https://github.com/BloumeSAS/BloumeID)** — le SDK open source d'anti-fraude de Bloume SAS.
 
-::: tip Aucune dépendance
-Fonctionne seul, sans aucun service externe : les moteurs sont inclus dans l'addon. Requiert **UHQ Panel OS 2.16** ou plus récent.
+::: warning Instance BloumeID obligatoire
+L'addon n'embarque aucun moteur : il utilise **votre** instance [BloumeID](https://github.com/BloumeSAS/BloumeID) (open source, auto-hébergée). Sans son URL et ses deux clés, **rien n'est protégé**. Requiert **UHQ Panel OS 2.16** ou plus récent.
 :::
 
 ## 🎬 Vidéo
@@ -15,29 +15,26 @@ Fonctionne seul, sans aucun service externe : les moteurs sont inclus dans l'add
 
 Vidéo : installation, test et aperçu — [la regarder sur YouTube](https://youtu.be/kQJuCGh7cV8).
 
-## Les moteurs
+## Configurer BloumeID
 
-| Moteur | Rôle | Où ça tourne |
-|---|---|---|
-| **BloumeID** ([`@bloume/id`](https://www.npmjs.com/package/@bloume/id)) | 104 signaux (rendu, audio, polices, matériel…) + sondes **anti-spoof** et **anti-bot** : WebDriver, Puppeteer, Playwright, fonctions du navigateur modifiées, bruit anti-empreinte, machine virtuelle, Tor | Navigateur — inclus, open source |
-| **ThumbmarkJS** | Empreinte complémentaire | Navigateur — inclus, open source |
-| **FingerprintJS** (version open source) | Identifiant de visiteur complémentaire (télémétrie désactivée) | Navigateur — inclus, open source |
-| **Serveur BloumeID** (optionnel) | Niveau de danger, VPN, Tor, datacenter, **vérifiés côté serveur** | Votre instance BloumeID auto-hébergée |
-| **Fingerprint.com Pro** (optionnel, payant) | Robots, VPN, falsification, **vérifiés côté serveur** (Server API) | Fingerprint.com |
+1. Déployez BloumeID (Docker Compose ou Coolify) depuis son dépôt open source : **[github.com/BloumeSAS/BloumeID](https://github.com/BloumeSAS/BloumeID)**.
+2. Dans sa console, créez un **site** et ajoutez le domaine de votre panel aux domaines autorisés.
+3. Dans le panel, **Paramètres → Extensions → Sécurité (BloumeID)** : URL de l'instance, clé publique `bid_pub_…`, clé secrète `bid_sec_…`.
+4. Menu **Sécurité (BloumeID)** → **Tester mon navigateur** : le test doit indiquer « Vérifié par : bloumeid ».
 
-Les tests de « mensonges » du navigateur de BloumeID sont de la même famille que ceux de **[CreepJS](https://github.com/abrahamjuliot/creepjs)** (outil de recherche open source) : la page **Tester mon navigateur** de l'addon propose d'ailleurs de comparer avec CreepJS.
-
-::: warning Ce que l'empreinte peut et ne peut pas faire
-Les signaux collectés dans le navigateur peuvent être falsifiés par un attaquant déterminé. Les moteurs locaux rendent les robots, les navigateurs d'automatisation et le multi-comptes **beaucoup plus coûteux** ; pour une garantie forte, activez un moteur **vérifié côté serveur** (serveur BloumeID ou Fingerprint.com Pro).
-:::
+Tant qu'aucune vérification n'a réussi avec les clés saisies, l'addon **observe seulement** : une mauvaise clé ou un domaine oublié ne peut pas enfermer tout le monde dehors.
 
 ## Fonctionnement
 
-1. Les pages **Connexion**, **Inscription** et **Mot de passe oublié** du panel chargent `sdk.js` depuis l'addon (même origine, aucun tiers par défaut).
-2. Le SDK lance les moteurs et envoie les signaux à l'addon, qui calcule un **score de risque** (0 à 100) et rend un **jeton à usage unique** (10 minutes).
-3. Le panel joint le jeton à la requête et demande la décision à l'addon : **autorisé**, **signalé** ou **bloqué**.
+1. Les pages **Connexion**, **Inscription** et **Mot de passe oublié** chargent `sdk.js` depuis l'addon, qui charge le script de votre instance BloumeID.
+2. BloumeID identifie le navigateur ; l'addon **vérifie le résultat côté serveur** avec la clé secrète, calcule un **score de risque** (0 à 100) et rend un **jeton à usage unique** (10 minutes).
+3. Le panel joint le jeton à la requête et demande la décision : **autorisé**, **signalé** ou **bloqué**.
 
-La connexion est vérifiée **après** le mot de passe : un mauvais mot de passe ne révèle rien, et le rôle du compte est connu (les administrateurs peuvent être exemptés).
+La connexion est vérifiée **après** le mot de passe : un mauvais mot de passe ne révèle rien, et les administrateurs peuvent être exemptés.
+
+::: warning Mise à jour depuis la 1.x
+ThumbmarkJS, FingerprintJS, Fingerprint.com Pro et le mode sans serveur sont supprimés. Après la mise à jour, la protection reste coupée tant que BloumeID n'est pas configuré.
+:::
 
 ## Ce qui augmente le score
 
@@ -50,8 +47,7 @@ La connexion est vérifiée **après** le mot de passe : un mauvais mot de passe
 | Trop de comptes sur l'appareil (inscription) | +80 |
 | Trop d'inscriptions en 24 h sur l'appareil | +60 |
 | Appareil banni | 100 |
-| Bruit anti-empreinte, machine virtuelle, fuseau incohérent | +10 chacun |
-| VPN / Tor / proxy / datacenter (moteurs serveur) | +40 si pénalisés, sinon +10 |
+| VPN / Tor / proxy / datacenter  | +40 si pénalisés, sinon +10 |
 
 Au-delà du **seuil de blocage** (70 par défaut) la requête est refusée ; au-delà du **seuil de signalement** (40) elle passe mais est marquée.
 
@@ -70,21 +66,19 @@ Comme pour tous les addons officiels, la configuration se trouve dans le panel :
 | Comptes max par appareil / inscriptions max sur 24 h | 3 / 2 | 0 = illimité |
 | Bloquer robots / navigateurs falsifiés | Oui / Oui | |
 | Pénaliser VPN, Tor, proxys | Non | Vos clients utilisent souvent des proxys : à activer avec prudence |
-| Moteurs BloumeID / ThumbmarkJS / FingerprintJS | Oui | Inclus |
-| Serveur BloumeID | Non | URL, clé publique `bid_pub_…`, clé secrète `bid_sec_…` |
-| Fingerprint.com Pro | Non | Clé publique, clé secrète (Server API), région |
+| Instance BloumeID | — | URL, clé publique `bid_pub_…`, clé secrète `bid_sec_…` (**obligatoire**) |
 | Badge « Protégé par BloumeID » | Oui | Sous les formulaires |
 
-Les clés secrètes sont masquées et ne se révèlent qu'après votre mot de passe. Quand un moteur externe est activé, le panel autorise automatiquement son domaine dans sa politique de sécurité du contenu (CSP).
+Les clés secrètes sont masquées et ne se révèlent qu'après votre mot de passe. Le panel autorise automatiquement le domaine de votre instance BloumeID dans sa politique de sécurité du contenu (CSP).
 
 ## Suivi
 
 Menu **Sécurité (BloumeID)** (administrateurs) :
 
-- **Aperçu** : vérifications des dernières 24 h, bloquées, signalées, graphique sur 14 jours, signaux les plus fréquents, moteurs actifs ;
+- **Aperçu** : vérifications des dernières 24 h, bloquées, signalées, graphique sur 14 jours, signaux les plus fréquents, état de la connexion BloumeID ;
 - **Événements** : chaque connexion / inscription analysée, avec score, signaux et décision (et ce qu'aurait décidé la protection active en mode observation) ;
 - **Appareils** : comptes vus sur chaque appareil, **bannissement** d'un appareil ;
-- **Tester** : lance les moteurs sur votre navigateur et affiche l'analyse.
+- **Tester** : identifie votre navigateur et affiche l'analyse.
 
 Chaque utilisateur dispose de la page **Sécurité du compte** (menu du haut) : ses appareils, ses dernières connexions et le test de son navigateur.
 
