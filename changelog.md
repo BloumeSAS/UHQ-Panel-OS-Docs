@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.34.x
+
+### v2.34.0 — Service de pays des proxies au choix
+- Nouveau réglage « Service de pays des proxies » : ip-api.com (par défaut) ou InternetData, avec retour automatique sur ip-api.com (contribution de @UmanShahzad).
+- Suppression d'anciens fichiers de traduction inutilisés (contribution de @Kartikey22196).
+- Anti-VPN : téléchargement de la base plafonné et listes d'adresses vérifiées avant enregistrement.
+- [UHQ Panel OS v2.34.0](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.34.0)
+
 ## v2.33.x
 
 ### v2.33.3 — Sécurité : changer de mot de passe déconnecte les autres appareils
