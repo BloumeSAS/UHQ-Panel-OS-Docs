@@ -1,3 +1,7 @@
+---
+description: "Toutes les versions d’UHQ Panel OS et leurs nouveautés : moteur proxy, VPN, sécurité, addons, API et corrections."
+---
+
 # Changelog
 
 ## v2.36.x
