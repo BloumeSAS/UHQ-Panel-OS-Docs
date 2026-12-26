@@ -2,6 +2,7 @@ import { defineConfig, type DefaultTheme } from 'vitepress';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fetchSponsors, sponsorsSvg } from './sponsors';
+import { HOST, pageHead, pageMeta, writeLlms } from './seo';
 
 // Dernière version publiée = première entrée "### vX.Y.Z" du changelog (mise à jour à chaque release).
 const latestVersion = (() => {
@@ -20,7 +21,7 @@ const latestVersion = (() => {
 type Labels = {
   install: string; hosts: string; chooseHost: string; guide: string; start: string; startInstall: string; installation: string; install5: string;
   configuration: string; tour: string; golive: string; monitoring: string; emails: string; backups: string; customers: string; errors: string;
-  traffic: string; updates: string; autoupdate: string; pools: string; vpn: string; examples: string; resellers: string; addonSystem: string; overview: string; quickstart: string;
+  traffic: string; updates: string; autoupdate: string; pools: string; vpn: string; examples: string; resellers: string; addonSystem: string; compare: string; faq: string; overview: string; quickstart: string;
   manifest: string; fullRef: string; pages: string; widgets: string; slots: string; translations: string; integrations: string; auth: string;
   backup: string; addonUpdates: string; deploy: string; env: string; official: string; free: string; promocodes: string; referral: string;
   status: string; security: string; nodes: string; apiRef: string; zones: string; icons: string;
@@ -74,6 +75,8 @@ function sidebar(p: string, l: Labels): DefaultTheme.Sidebar {
         text: `🚀 ${l.start}`,
         items: [
           { text: 'Introduction', link: `${p}/guide/introduction` },
+          { text: l.compare, link: `${p}/guide/comparatif` },
+          { text: l.faq, link: `${p}/guide/faq` },
           { text: `🚀 ${l.startInstall}`, link: `${p}/guide/commencer` },
           { text: l.installation, link: `${p}/guide/installation` },
           { text: l.install5, link: `${p}/guide/installer-en-5-minutes` },
@@ -153,7 +156,7 @@ const FR: Labels = {
   installation: 'Installation', install5: 'Installer en 5 minutes', configuration: 'Configuration', tour: 'Visite guidée', golive: 'Mise en service',
   monitoring: 'Surveillance & alertes', emails: 'E-mails & modèles', backups: 'Sauvegardes & restauration', customers: 'Clients & support',
   errors: 'Erreurs & fallback', traffic: 'Trafic, quotas & multiplicateur', updates: 'Mises à jour & redémarrages', autoupdate: 'Mise à jour automatique',
-  pools: 'Proxy Pools (catégories)', vpn: 'VPN dans les catégories', examples: 'Exemples de code', resellers: 'Pour les revendeurs', addonSystem: 'Système d\'addons', overview: 'Vue d\'ensemble', quickstart: 'Démarrage rapide',
+  pools: 'Proxy Pools (catégories)', vpn: 'VPN dans les catégories', examples: 'Exemples de code', resellers: 'Pour les revendeurs', addonSystem: 'Système d\'addons', compare: 'Comparatif', faq: 'Questions fréquentes', overview: 'Vue d\'ensemble', quickstart: 'Démarrage rapide',
   manifest: 'Manifest', fullRef: 'Référence complète', pages: 'Pages (nav)', widgets: 'Widgets (iframes)', slots: 'Slots (topbar)', translations: 'Traductions (i18n)',
   integrations: 'Intégrations', auth: 'Authentification JWT', backup: 'Backup automatique', addonUpdates: 'Mises à jour', deploy: 'Déploiement', env: 'Variables d\'env',
   official: 'Addons officiels', free: 'gratuit', promocodes: 'Codes promo', referral: 'Parrainage', status: 'Statut & incidents', security: 'Sécurité — BloumeID', nodes: 'Nodes — serveurs IPv4 / IPv6',
@@ -164,7 +167,7 @@ const EN: Labels = {
   installation: 'Installation', install5: 'Install in 5 minutes', configuration: 'Configuration', tour: 'Guided tour', golive: 'Go-live',
   monitoring: 'Monitoring & alerts', emails: 'E-mails & templates', backups: 'Backups & restore', customers: 'Customers & support',
   errors: 'Errors & fallback', traffic: 'Traffic, quotas & multiplier', updates: 'Updates & restarts', autoupdate: 'Automatic updates',
-  pools: 'Proxy pools (categories)', vpn: 'VPN in categories', examples: 'Code examples', resellers: 'For resellers', addonSystem: 'Add-on system', overview: 'Overview', quickstart: 'Quick start',
+  pools: 'Proxy pools (categories)', vpn: 'VPN in categories', examples: 'Code examples', resellers: 'For resellers', addonSystem: 'Add-on system', compare: 'Comparison', faq: 'FAQ', overview: 'Overview', quickstart: 'Quick start',
   manifest: 'Manifest', fullRef: 'Full reference', pages: 'Pages (nav)', widgets: 'Widgets (iframes)', slots: 'Slots (top bar)', translations: 'Translations (i18n)',
   integrations: 'Integrations', auth: 'JWT authentication', backup: 'Automatic backup', addonUpdates: 'Updates', deploy: 'Deployment', env: 'Environment variables',
   official: 'Official add-ons', free: 'free', promocodes: 'Promo Codes', referral: 'Referral', status: 'Status & incidents', security: 'Security — BloumeID', nodes: 'Nodes — IPv4 / IPv6 servers',
@@ -173,22 +176,33 @@ const EN: Labels = {
 
 export default defineConfig({
   vite: { server: { allowedHosts: true } },
-  ignoreDeadLinks: true,
+  // README = page d'accueil du dépôt GitHub, pas une page du site.
+  srcExclude: ['README.md'],
+  // Un lien mort fait échouer la construction (sauf les exemples http://localhost).
+  ignoreDeadLinks: 'localhostLinks',
+  cleanUrls: true,
+  lastUpdated: true,
+  sitemap: { hostname: HOST },
+  transformPageData: pageMeta,
+  transformHead: (ctx) => pageHead(ctx, latestVersion),
   title: 'UHQ Panel OS',
   head: [
-    ['link', { rel: 'icon', href: '/favicon.ico' }],
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/icon-192.png', sizes: '192x192' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     ['meta', { name: 'theme-color', content: '#e8632a' }],
   ],
 
   // Image des sponsors (README de tous les dépôts) : https://uhq-panel-os-docs.bloume.fr/sponsors.svg, régénérée à chaque build.
   async buildEnd(site) {
     writeFileSync(join(site.outDir, 'sponsors.svg'), await sponsorsSvg(await fetchSponsors()));
+    writeLlms(site);
   },
   locales: {
     root: {
       label: 'Français',
       lang: 'fr-FR',
-      description: 'Documentation officielle — Panel proxy & système d\'addons',
+      description: 'Panel open source auto-hébergé pour gérer, surveiller et revendre des proxies : image Docker unique, addons, API.',
       themeConfig: {
         nav: nav('', FR),
         sidebar: sidebar('', FR),
@@ -206,7 +220,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       link: '/en/',
-      description: 'Official documentation — proxy panel & add-on system',
+      description: 'Open-source, self-hosted panel to manage, monitor and resell proxies: single Docker image, add-ons, API.',
       themeConfig: {
         nav: nav('/en', EN),
         sidebar: sidebar('/en', EN),
@@ -219,7 +233,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/logo.png',
+    logo: { src: '/logo-64.webp', alt: 'UHQ Panel OS', width: 24, height: 24 },
     siteTitle: 'UHQ Panel OS',
     socialLinks: [{ icon: 'github', link: 'https://github.com/BloumeSAS/UHQ-Panel-OS' }],
     search: { provider: 'local' },
