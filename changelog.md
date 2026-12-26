@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.36.x
+
+### v2.36.0 — VPN : fin du plafond de tunnels, doublons supprimés, espagnol complet
+- **VPN** : la rotation n'arrête plus les tunnels quand il reste des places libres ; les doublons d'IP de sortie sont supprimés du stock ; les liens WebSocket et HTTP des listes publiques sont mieux lus.
+- **VPN** : les VPN morts ou en double ne reviennent plus tout de suite des sources, relues automatiquement quand tout a été essayé.
+- **Espagnol** : visite guidée, aide et diagnostics traduits.
+- [UHQ Panel OS v2.36.0](https://github.com/BloumeSAS/UHQ-Panel-OS/releases/tag/v2.36.0)
+
 ## v2.35.x
 
 ### v2.35.0 — Le panel en espagnol
