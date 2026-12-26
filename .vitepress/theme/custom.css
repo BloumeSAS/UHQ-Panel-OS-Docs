@@ -1,9 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════
    UHQ Panel OS — thème documentation (PRO)
    ═══════════════════════════════════════════════════════════════ */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
+  /* Inter est livrée avec VitePress : pas d'appel à Google Fonts (affichage bloqué, adresse IP des visiteurs transmise). */
   --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
