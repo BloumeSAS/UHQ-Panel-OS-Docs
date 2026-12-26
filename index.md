@@ -1,9 +1,6 @@
 ---
 layout: home
-title: UHQ Panel OS — Documentation
+title: UHQ Panel OS — Panel proxy open source et auto-hébergé
 titleTemplate: false
-description: Panel proxy tout-en-un avec moteur TCP, addons de vente (Wallet, Orders, Codes promo) et installation Docker Compose en quelques minutes.
-hero:
-  name: UHQ Panel OS
-  text: Documentation
+description: Panel open source pour gérer, surveiller et revendre des proxies. Image Docker unique, moteur proxy TCP, 2FA, clés API, 11 addons gratuits.
 ---
