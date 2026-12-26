@@ -8,6 +8,10 @@ Each setting can have a fallback environment variable: if no value is stored in 
 
 ## General
 
+### `siteDescription`
+- Since v2.37.0. Sentence shown by Google and in the preview of shared links (300 characters at most). Empty = default sentence with the site name.
+- The panel also provides `/robots.txt` and `/sitemap.xml` (the panel's public URL is required). Only public pages (home, sign-in, sign-up, status) can be indexed; the customer area and the administration never are.
+
 ### `siteName`
 - **Default:** `UHQ Panel OS by Bloume.fr`
 - Name shown in the browser tab title and in e-mails.
