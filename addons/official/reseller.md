@@ -16,7 +16,7 @@ Vidéo : installation, test et aperçu — [la regarder sur YouTube](https://you
 ## Fonctionnalités
 
 - 💶 **Solde** du portefeuille revendeur, remise revendeur et synthèse (proxies, Go achetés/utilisés)
-- 🛒 **Acheter un proxy** : produit, quantité (limites du produit contrôlées), pays, type de session, durée — avec le **coût estimé** et une **confirmation obligatoire** avant tout débit
+- 🛒 **Acheter un proxy** : produit, quantité (limites du produit contrôlées), pays — avec le **prix exact** donné par UHQ.Monster et une **confirmation obligatoire** avant tout débit
 - 📥 **Import automatique** du proxy acheté dans une **catégorie du panel** (ou le pool global), au format `http://user:pass@hôte:port`
 - 📋 **Mes proxies** : usage en direct, identifiants, **+ Go**, **− Go avec remboursement**, import / changement de catégorie, suppression
 - 🧾 **Historique** des opérations faites depuis le panel
@@ -29,7 +29,7 @@ Vidéo : installation, test et aperçu — [la regarder sur YouTube](https://you
 | | |
 |---|---|
 | UHQ Panel OS | **2.4.95 ou plus** |
-| Compte | **revendeur approuvé** sur uhq.monster, avec une clé API (*Revendeur → API*) |
+| Compte | **contrat revendeur en vigueur** sur uhq.monster, avec une **clé API v3** (droits *Lecture*, *Achats et retraits*, *Gestion*) |
 
 ---
 
@@ -37,7 +37,13 @@ Vidéo : installation, test et aperçu — [la regarder sur YouTube](https://you
 
 L'addon est **déjà build dans l'image Docker du panel** : **Extensions → UHQ.Monster Reseller → Activer**.
 
-Puis, dans le panel : **Paramètres → Extensions → UHQ.Monster Reseller** : collez votre **clé API revendeur** (dashboard UHQ.Monster → *Revendeur → API*, elle commence par `uhq_` ou `UHQ-`). Elle est vérifiée auprès d'UHQ.Monster avant d'être enregistrée, puis jamais ré-affichée.
+Puis, dans le panel : **Paramètres → Extensions → UHQ.Monster Reseller** : collez votre **clé API v3**, créée dans votre espace revendeur UHQ.Monster. Elle est vérifiée auprès d'UHQ.Monster avant d'être enregistrée, puis jamais ré-affichée.
+
+---
+
+::: warning Ancienne API v2
+UHQ.Monster a fermé son API v2. Il faut **l'addon 1.4.0 ou plus** et une **clé API v3** : si votre ancienne clé est refusée, créez-en une nouvelle et enregistrez-la au même endroit. Si vous limitez la clé à certaines adresses IP, ajoutez celle du serveur du panel.
+:::
 
 ---
 
@@ -46,7 +52,7 @@ Puis, dans le panel : **Paramètres → Extensions → UHQ.Monster Reseller** : 
 ### Acheter un proxy et l'ajouter à une catégorie
 1. **Acheter un proxy** (ou le widget en bas de la page **Pool de proxies**).
 2. Choisissez le produit, la quantité, éventuellement le pays, et la **catégorie du panel** où importer le proxy.
-3. Vérifiez le coût estimé, puis **Confirmer et payer**.
+3. Cliquez sur **Acheter…**, vérifiez le prix, puis **Confirmer et payer**.
 4. Le proxy est créé chez UHQ.Monster **et** ajouté au pool du panel (fournisseur « Manual ») : le checker le teste comme les autres.
 
 ::: tip Passerelle résidentielle
@@ -54,7 +60,7 @@ Une passerelle résidentielle (un seul hôte:port qui change d'IP) doit être im
 :::
 
 ### Ajouter ou reprendre des Go
-Dans **Mes proxies** : **+ Go** débite votre portefeuille ; **− Go** reprend **toute** la bande passante restante et la rembourse selon la politique du produit (`full`, `min_1gb` — remboursé seulement s'il reste au moins 1 Go — ou `none`).
+Dans **Mes proxies** : **+ Go** affiche le prix puis débite votre portefeuille ; **− Go** reprend **tous les Go non utilisés** (Go entiers) et rembourse la part prévue par votre contrat. Le montant est affiché avant de confirmer. Les Go déjà utilisés ne sont jamais remboursés.
 
 ### Depuis la page Pool
 Sur la page **Pool de proxies**, chaque proxy importé à la main (fournisseur « Manual ») a un bouton **UHQ.Monster** (icône sac) qui ouvre une petite fenêtre : **ajouter des Go**, **reprendre les Go** (avec remboursement) et **réinitialiser le mot de passe**. Le proxy est retrouvé chez UHQ.Monster par hôte + port + identifiant ; s'il n'a pas été acheté avec votre compte revendeur, la fenêtre l'indique et rien n'est modifié.
@@ -72,14 +78,16 @@ Cet addon **dépense de l'argent** : il est durci en conséquence.
 
 - **Administrateurs uniquement** — chaque appel est vérifié **par le panel** (signature et expiration du jeton) ; un SUPPORT, un USER ou un jeton falsifié est refusé.
 - La **clé API reste côté serveur** : fichier en mode `0600`, jamais renvoyée au navigateur (seuls 4 caractères de début et de fin), **jamais incluse dans la sauvegarde**, jamais journalisée.
-- **Pas de double débit** : l'API UHQ.Monster n'a pas d'idempotence. Chaque achat porte un **libellé unique** ; en cas de réponse ambiguë (coupure, erreur 5xx), l'addon **retrouve le proxy par son libellé** au lieu de réessayer. Une seule opération d'argent à la fois.
+- **Pas de double débit** : chaque achat, ajout ou retrait de Go porte un identifiant unique. Si la réponse d'UHQ.Monster se perd, relancez la même opération : elle reprend la première demande au lieu de payer deux fois. Une seule opération d'argent à la fois.
+- **Prix vérifié** : si le prix a augmenté depuis l'affichage, rien n'est débité.
 - Les mots de passe des proxies ne sont pas stockés par l'addon ; l'historique ne contient aucun secret.
 
 ---
 
 ## Limites
 
-- La liste d'IP autorisées et le changement de pays d'un proxy existant ne sont pas exposés pour le moment.
+- Les IP autorisées, les sites bloqués, la pause et le changement de pays d'un proxy existant se règlent chez UHQ.Monster.
+- « Mes proxies » montre les proxies **créés par l'API** ; ceux achetés sur le site n'y apparaissent pas.
 - Pour retirer automatiquement du panel un proxy supprimé, il doit avoir été importé dans une **catégorie** (sinon retirez-le dans **Pool**).
 - Après une restauration du panel, **ressaisissez la clé API** (elle n'est pas sauvegardée).
 
