@@ -8,6 +8,10 @@ Chaque paramètre peut avoir une variable d'environnement de repli : si aucune v
 
 ## Général
 
+### `siteDescription`
+- Depuis la v2.37.0. Phrase affichée par Google et dans l'aperçu des liens partagés (300 caractères au maximum). Vide = phrase par défaut avec le nom du site.
+- Le panel fournit aussi `/robots.txt` et `/sitemap.xml` (URL publique du panel nécessaire). Seules les pages publiques (accueil, connexion, inscription, état) peuvent être référencées ; l'espace client et l'administration ne le sont jamais.
+
 ### `siteName`
 - **Défaut :** `UHQ Panel OS by Bloume.fr`
 - Nom affiché dans le titre de l'onglet du navigateur et les e-mails.
