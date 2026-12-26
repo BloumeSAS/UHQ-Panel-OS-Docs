@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { defineConfig, type DefaultTheme } from 'vitepress';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -181,7 +182,8 @@ export default defineConfig({
   // Un lien mort fait échouer la construction (sauf les exemples http://localhost).
   ignoreDeadLinks: 'localhostLinks',
   cleanUrls: true,
-  lastUpdated: true,
+  // Date de modification lue dans git : sans git (certains hébergeurs), la construction échouerait.
+  lastUpdated: spawnSync('git', ['--version']).status === 0,
   sitemap: { hostname: HOST },
   transformPageData: pageMeta,
   transformHead: (ctx) => pageHead(ctx, latestVersion),
